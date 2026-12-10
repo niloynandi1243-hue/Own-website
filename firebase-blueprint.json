@@ -1,0 +1,275 @@
+{
+  "entities": {
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Public bilingual portfolio configuration, texts, notes, sections, social links, and opted-in published personal details.",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "description": "Schema version integer"
+        },
+        "brand": {
+          "type": "object",
+          "description": "Bilingual brand logo text"
+        },
+        "hero": {
+          "type": "object",
+          "description": "Hero section bilingual content, badges, and portrait media ID"
+        },
+        "notes": {
+          "type": "object",
+          "description": "Handwritten doodle notes in English and Bangla"
+        },
+        "about": {
+          "type": "object",
+          "description": "About me section content, goal, photo ID, and 3 facts"
+        },
+        "whatIDo": {
+          "type": "object",
+          "description": "What I Do 4 pastel cards section"
+        },
+        "journey": {
+          "type": "object",
+          "description": "My Journey education timeline cards"
+        },
+        "hobbies": {
+          "type": "object",
+          "description": "Life and Hobbies cards"
+        },
+        "gallery": {
+          "type": "object",
+          "description": "Photo gallery section and items"
+        },
+        "connect": {
+          "type": "object",
+          "description": "Closing Let's Connect banner"
+        },
+        "contact": {
+          "type": "object",
+          "description": "Public contact info and page copy"
+        },
+        "socials": {
+          "type": "array",
+          "description": "Social links list"
+        },
+        "footer": {
+          "type": "object",
+          "description": "Footer motto and copyright"
+        },
+        "publishedPersonal": {
+          "type": "object",
+          "description": "Optional personal details published by admin consent"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "version",
+        "brand",
+        "hero",
+        "notes",
+        "about",
+        "whatIDo",
+        "journey",
+        "hobbies",
+        "gallery",
+        "connect",
+        "contact",
+        "socials",
+        "footer",
+        "publishedPersonal",
+        "updatedAt"
+      ]
+    },
+    "MediaDocument": {
+      "title": "MediaDocument",
+      "description": "Compressed image stored as base64 data URL strictly under 700 KB.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 720000,
+          "pattern": "^data:image/(jpeg|jpg|png|webp);base64,.*"
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/png", "image/webp"]
+        },
+        "sizeBytes": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "dataUrl",
+        "mimeType",
+        "sizeBytes",
+        "width",
+        "height",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateProfile": {
+      "title": "PrivateProfile",
+      "description": "Admin-only personal information (DOB, village address, parents' names) and privacy publish toggles.",
+      "type": "object",
+      "properties": {
+        "dob": {
+          "type": "object"
+        },
+        "village": {
+          "type": "object"
+        },
+        "fatherName": {
+          "type": "object"
+        },
+        "motherName": {
+          "type": "object"
+        },
+        "publishDob": {
+          "type": "boolean"
+        },
+        "publishVillage": {
+          "type": "boolean"
+        },
+        "publishParents": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "dob",
+        "village",
+        "fatherName",
+        "motherName",
+        "publishDob",
+        "publishVillage",
+        "publishParents",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor contact message submitted from the public contact form.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read"]
+        },
+        "lang": {
+          "type": "string",
+          "enum": ["en", "bn"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "subject",
+        "message",
+        "status",
+        "lang",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/site_content/{docId}": {
+      "schema": {
+        "$ref": "#/entities/SiteContent"
+      },
+      "description": "Public bilingual portfolio content document (main)."
+    },
+    "/media/{mediaId}": {
+      "schema": {
+        "$ref": "#/entities/MediaDocument"
+      },
+      "description": "Compressed image documents under 700 KB each."
+    },
+    "/private_profile/{docId}": {
+      "schema": {
+        "$ref": "#/entities/PrivateProfile"
+      },
+      "description": "Admin-only PII and privacy toggle settings."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ContactMessage"
+      },
+      "description": "Visitor contact messages readable and manageable only by admin."
+    }
+  }
+}

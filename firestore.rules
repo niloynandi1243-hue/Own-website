@@ -1,0 +1,209 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'niloynandi1243@gmail.com';
+    }
+
+    function isBiText(obj, maxLen) {
+      return obj is map
+        && obj.keys().hasAll(['en', 'bn'])
+        && obj.keys().hasOnly(['en', 'bn'])
+        && obj.en is string && obj.en.size() <= maxLen
+        && obj.bn is string && obj.bn.size() <= maxLen;
+    }
+
+    function isValidPublishedPersonal(obj) {
+      return obj is map
+        && obj.keys().hasOnly(['dob', 'village', 'fatherName', 'motherName'])
+        && (!('dob' in obj) || isBiText(obj.dob, 120))
+        && (!('village' in obj) || isBiText(obj.village, 300))
+        && (!('fatherName' in obj) || isBiText(obj.fatherName, 160))
+        && (!('motherName' in obj) || isBiText(obj.motherName, 160));
+    }
+
+    function isValidSiteContent(data) {
+      return data.keys().hasAll([
+          'version', 'brand', 'hero', 'notes', 'about', 'whatIDo',
+          'journey', 'hobbies', 'gallery', 'connect', 'contact',
+          'socials', 'footer', 'publishedPersonal', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'version', 'brand', 'hero', 'notes', 'about', 'whatIDo',
+          'journey', 'hobbies', 'gallery', 'connect', 'contact',
+          'socials', 'footer', 'publishedPersonal', 'updatedAt'
+        ])
+        && data.version is int && data.version >= 1 && data.version <= 100
+        && isBiText(data.brand, 80)
+        && data.hero is map
+        && data.notes is map
+        && data.about is map
+        && data.whatIDo is map
+        && data.journey is map
+        && data.hobbies is map
+        && data.gallery is map
+        && data.connect is map
+        && data.contact is map
+        && data.socials is list && data.socials.size() <= 12
+        && data.footer is map
+        && isValidPublishedPersonal(data.publishedPersonal)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidMedia(data, mediaId) {
+      return data.keys().hasAll([
+          'id', 'name', 'dataUrl', 'mimeType', 'sizeBytes',
+          'width', 'height', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'name', 'dataUrl', 'mimeType', 'sizeBytes',
+          'width', 'height', 'category', 'isPublic', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == mediaId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.dataUrl is string
+        && data.dataUrl.size() >= 10
+        && data.dataUrl.size() <= 720000
+        && data.dataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,.*')
+        && data.mimeType is string
+        && data.mimeType in ['image/jpeg', 'image/png', 'image/webp']
+        && data.sizeBytes is int && data.sizeBytes > 0 && data.sizeBytes <= 716800
+        && data.width is int && data.width > 0 && data.width <= 4096
+        && data.height is int && data.height > 0 && data.height <= 4096
+        && (!('category' in data) || (data.category is string && data.category.size() <= 60))
+        && data.isPublic is bool
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidPrivateProfile(data) {
+      return data.keys().hasAll([
+          'dob', 'village', 'fatherName', 'motherName',
+          'publishDob', 'publishVillage', 'publishParents', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'dob', 'village', 'fatherName', 'motherName',
+          'publishDob', 'publishVillage', 'publishParents', 'updatedAt'
+        ])
+        && isBiText(data.dob, 120)
+        && isBiText(data.village, 300)
+        && isBiText(data.fatherName, 160)
+        && isBiText(data.motherName, 160)
+        && data.publishDob is bool
+        && data.publishVillage is bool
+        && data.publishParents is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidContactMessageCreate(data, messageId) {
+      return data.keys().hasAll([
+          'id', 'name', 'email', 'subject', 'message', 'status', 'lang', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'name', 'email', 'subject', 'message', 'status', 'lang', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.id == messageId
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 160
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 3000
+        && data.status == 'unread'
+        && data.lang in ['en', 'bn']
+        && data.createdAt == request.time;
+    }
+
+    function isValidContactMessageUpdate(data) {
+      return data.keys().hasAll([
+          'id', 'name', 'email', 'subject', 'message', 'status', 'lang', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'name', 'email', 'subject', 'message', 'status', 'lang', 'createdAt'
+        ])
+        && data.status in ['unread', 'read'];
+    }
+
+    // Connection check doc
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Public portfolio content (single doc 'main')
+    match /site_content/{docId} {
+      allow get: if isValidId(docId) && docId == 'main';
+      allow create: if isAdmin() && isValidId(docId) && docId == 'main' && isValidSiteContent(incoming());
+      allow update: if isAdmin() && isValidId(docId) && docId == 'main' && isValidSiteContent(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'version', 'brand', 'hero', 'notes', 'about', 'whatIDo',
+          'journey', 'hobbies', 'gallery', 'connect', 'contact',
+          'socials', 'footer', 'publishedPersonal', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Compressed media documents (< 700 KB each)
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId) && (existing().isPublic == true || isAdmin());
+      allow list: if resource.data.isPublic == true || isAdmin();
+      allow create: if isAdmin() && isValidId(mediaId) && isValidMedia(incoming(), mediaId)
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(mediaId) && isValidMedia(incoming(), mediaId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().id == existing().id;
+      allow delete: if isAdmin() && isValidId(mediaId);
+    }
+
+    // Admin-only personal details & privacy toggles
+    match /private_profile/{docId} {
+      allow get: if isAdmin() && isValidId(docId) && docId == 'details';
+      allow create: if isAdmin() && isValidId(docId) && docId == 'details' && isValidPrivateProfile(incoming());
+      allow update: if isAdmin() && isValidId(docId) && docId == 'details' && isValidPrivateProfile(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'dob', 'village', 'fatherName', 'motherName',
+          'publishDob', 'publishVillage', 'publishParents', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Contact messages (public create, admin-only read/update/delete)
+    match /contact_messages/{messageId} {
+      allow get: if isAdmin() && isValidId(messageId);
+      allow list: if isAdmin();
+      allow create: if isValidId(messageId) && isValidContactMessageCreate(incoming(), messageId);
+      allow update: if isAdmin()
+        && isValidId(messageId)
+        && isValidContactMessageUpdate(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(messageId);
+    }
+  }
+}

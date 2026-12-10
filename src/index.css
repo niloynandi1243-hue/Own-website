@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #fbf7f2;
+    --bg-surface: #ffffff;
+    --bg-soft: #f5efe6;
+    --text-primary: #152238;
+    --text-secondary: #4a5568;
+    --text-muted: #6e798c;
+    --accent-primary: #e7763e;
+    --accent-secondary: #152238;
+    --border-hairline: rgba(21, 34, 56, 0.08);
+    --shadow-soft: 0 18px 45px -18px rgba(21, 34, 56, 0.12);
+    --shadow-card: 0 12px 32px -12px rgba(21, 34, 56, 0.09);
+  }
+
+  .dark {
+    --bg-canvas: #0b1424;
+    --bg-surface: #121f36;
+    --bg-soft: #162540;
+    --text-primary: #f6f3ed;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-primary: #f3c26b;
+    --accent-secondary: #f3c26b;
+    --border-hairline: rgba(246, 243, 237, 0.1);
+    --shadow-soft: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+    --shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Inter", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html[data-lang="bn"] body {
+    font-family: "Hind Siliguri", "Inter", system-ui, sans-serif;
+  }
+}
+
+.font-serif-display {
+  font-family: "Playfair Display", "Noto Serif Bengali", Georgia, serif;
+}
+
+html[data-lang="bn"] .font-serif-display {
+  font-family: "Noto Serif Bengali", "Playfair Display", Georgia, serif;
+}
+
+.font-handwritten {
+  font-family: "Caveat", "Galada", cursive;
+}
+
+html[data-lang="bn"] .font-handwritten {
+  font-family: "Galada", "Caveat", cursive;
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-gentle-float-delayed {
+  animation: gentle-float 6.5s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-gentle-float-delayed {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Pastel & Dark Glass card palettes */
+.pastel-peach {
+  background-color: #fdece2;
+  border: 1px solid rgba(231, 118, 62, 0.14);
+}
+.dark .pastel-peach {
+  background-color: rgba(243, 152, 108, 0.11);
+  border: 1px solid rgba(243, 194, 107, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.pastel-sky {
+  background-color: #e6f1fa;
+  border: 1px solid rgba(56, 130, 196, 0.14);
+}
+.dark .pastel-sky {
+  background-color: rgba(110, 178, 238, 0.11);
+  border: 1px solid rgba(135, 196, 250, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.pastel-mint {
+  background-color: #e5f3eb;
+  border: 1px solid rgba(52, 148, 98, 0.14);
+}
+.dark .pastel-mint {
+  background-color: rgba(110, 206, 158, 0.11);
+  border: 1px solid rgba(130, 224, 175, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.pastel-blush {
+  background-color: #fce8ee;
+  border: 1px solid rgba(206, 88, 128, 0.14);
+}
+.dark .pastel-blush {
+  background-color: rgba(238, 138, 168, 0.11);
+  border: 1px solid rgba(244, 164, 188, 0.18);
+  backdrop-filter: blur(12px);
+}
