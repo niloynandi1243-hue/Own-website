@@ -13,10 +13,6 @@ export function WhatIDoPage() {
 
   return (
     <main className="relative overflow-hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-[75vh]">
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -top-16 -left-24 w-80 h-80 rounded-full blur-3xl -z-10 ${stepTheme.haloBgClass}`}
-      />
       <PageBackHeader currentLabel={t.nav.whatIDo} />
 
       <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">

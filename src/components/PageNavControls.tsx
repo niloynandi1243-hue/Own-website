@@ -31,7 +31,7 @@ export function PageBackHeader({ currentLabel }: { currentLabel: string }) {
 
       <nav
         aria-label="Breadcrumb"
-        className="card-depth flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-[#121f36]/90 text-xs sm:text-sm"
+        className="card-depth flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/76 dark:bg-[#121f36]/84 backdrop-blur-md text-xs sm:text-sm"
       >
         <span
           className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${currentTheme.badgeClass}`}

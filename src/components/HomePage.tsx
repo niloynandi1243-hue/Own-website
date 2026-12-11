@@ -83,16 +83,6 @@ export function HomePage() {
     <main className="pb-12">
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-20">
-        {/* Soft background organic blobs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#fdece2]/80 dark:bg-[#f3c26b]/10 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-40 -left-24 w-[340px] h-[340px] rounded-full bg-[#dcecfb]/75 dark:bg-sky-500/10 blur-3xl"
-        />
-
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Copy Column */}
@@ -202,7 +192,7 @@ export function HomePage() {
                   data-bird-perch="hero-portrait"
                   data-bird-perch-primary="true"
                   data-bird-perch-pos="frame-top-right"
-                  className="card-depth-soft p-2.5 rounded-[40px] bg-white/95 dark:bg-[#14233d]"
+                  className="card-depth-soft p-2.5 rounded-[40px] bg-white/80 dark:bg-[#14233d]/85 backdrop-blur-md"
                 >
                   <div className="relative aspect-[4/4.4] rounded-[32px] overflow-hidden bg-[#f5efe6] dark:bg-[#0f1a2e] shadow-inner">
                     <SmartPhoto
@@ -330,7 +320,7 @@ export function HomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.3 }}
-            className="card-depth rounded-[26px] bg-white/90 dark:bg-[#121f36]/95 p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5"
+            className="card-depth rounded-[26px] bg-white/76 dark:bg-[#121f36]/86 backdrop-blur-xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5"
           >
             <div className="flex items-start gap-4 max-w-3xl">
               <div className="w-11 h-11 rounded-2xl bg-[#fde4d4] text-[#b84c1b] dark:bg-[#f3c26b]/20 dark:text-[#f3c26b] flex items-center justify-center shrink-0 mt-0.5">
@@ -347,7 +337,7 @@ export function HomePage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0 md:justify-end">
-              <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#f5efe6] dark:bg-[#162540] text-[#152238] dark:text-slate-200 border border-[var(--border-hairline)]">
+              <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/80 dark:bg-[#162540] text-[#152238] dark:text-slate-200 border border-[var(--border-hairline)]">
                 {pickText(content.about.values)}
               </span>
             </div>
@@ -360,10 +350,10 @@ export function HomePage() {
         <div
           data-bird-perch="home-chapters"
           data-bird-perch-pos="card-top-right"
-          className="card-depth-soft rounded-[32px] sm:rounded-[38px] bg-white/95 dark:bg-[#121f36] p-6 sm:p-10"
+          className="card-depth-soft rounded-[32px] sm:rounded-[38px] bg-white/74 dark:bg-[#121f36]/82 backdrop-blur-xl p-6 sm:p-10"
         >
           <div className="text-center max-w-2xl mx-auto mb-9 space-y-2.5">
-            <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#f5efe6] dark:bg-[#162540] text-[#d9622a] dark:text-[#f3c26b] border border-[var(--border-hairline)]">
+            <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-white/85 dark:bg-[#162540] text-[#d9622a] dark:text-[#f3c26b] border border-[var(--border-hairline)]">
               {t.pages.exploreKicker}
             </span>
             <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full">

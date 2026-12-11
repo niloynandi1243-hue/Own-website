@@ -3,6 +3,7 @@ import { AboutPage } from './components/AboutPage';
 import { AdminPage } from './components/admin/AdminPage';
 import { BirdCompanion } from './components/BirdCompanion';
 import { ContactPage } from './components/ContactPage';
+import { DynamicPageBackground } from './components/DynamicPageBackground';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { GalleryPage } from './components/GalleryPage';
@@ -47,7 +48,8 @@ function AppShell() {
   const { route } = useApp();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-200">
+    <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-200">
+      <DynamicPageBackground />
       <ReadingProgressBar route={route} />
       <WelcomeBirdGate />
       <BirdCompanion />
@@ -59,7 +61,7 @@ function AppShell() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.99 }}
           transition={{ duration: 0.28, ease: 'easeOut' }}
-          className="flex-1"
+          className="relative z-10 flex-1"
         >
           {route === 'home' && <HomePage />}
           {route === 'about' && <AboutPage />}

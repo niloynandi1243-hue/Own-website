@@ -92,10 +92,6 @@ export function ContactPage() {
 
   return (
     <main className="relative overflow-hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-[75vh]">
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -top-16 -right-24 w-80 h-80 rounded-full blur-3xl -z-10 ${stepTheme.haloBgClass}`}
-      />
       <PageBackHeader currentLabel={t.nav.contactMe} />
 
       <div className="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
@@ -265,7 +261,7 @@ export function ContactPage() {
         </div>
 
         {/* Right Form Column */}
-        <div className="lg:col-span-7 card-depth-soft rounded-[32px] bg-white/95 dark:bg-[#121f36] p-6 sm:p-8">
+        <div className="lg:col-span-7 card-depth-soft rounded-[32px] bg-white/76 dark:bg-[#121f36]/84 backdrop-blur-xl p-6 sm:p-8">
           {sent ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-10 space-y-4">
               <div className="w-14 h-14 rounded-full bg-[#d4efe0] dark:bg-emerald-400/20 text-[#196640] dark:text-emerald-300 flex items-center justify-center shadow-xs">
@@ -302,7 +298,7 @@ export function ContactPage() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.contactPage.namePlaceholder}
                     maxLength={100}
-                    className="surface-recessed w-full h-11 px-4 rounded-2xl bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
+                    className="surface-recessed w-full h-11 px-4 rounded-2xl bg-white/78 dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
                   />
                 </div>
                 <div>
@@ -315,7 +311,7 @@ export function ContactPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t.contactPage.emailPlaceholder}
                     maxLength={160}
-                    className="surface-recessed w-full h-11 px-4 rounded-2xl bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
+                    className="surface-recessed w-full h-11 px-4 rounded-2xl bg-white/78 dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
                   />
                 </div>
               </div>
@@ -330,7 +326,7 @@ export function ContactPage() {
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder={t.contactPage.subjectPlaceholder}
                   maxLength={160}
-                  className="surface-recessed w-full h-11 px-4 rounded-2xl bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
+                  className="surface-recessed w-full h-11 px-4 rounded-2xl bg-white/78 dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
                 />
               </div>
 
@@ -344,7 +340,7 @@ export function ContactPage() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.contactPage.messagePlaceholder}
                   maxLength={3000}
-                  className="surface-recessed w-full p-4 rounded-2xl bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50 resize-y"
+                  className="surface-recessed w-full p-4 rounded-2xl bg-white/78 dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50 resize-y"
                 />
               </div>
 

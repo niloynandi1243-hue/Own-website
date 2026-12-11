@@ -184,42 +184,46 @@ export function WelcomeBirdGate() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.42, ease: 'easeOut' }}
           className={`fixed inset-0 z-[70] flex flex-col items-center justify-center overflow-hidden select-none px-4 ${
-            isDark ? 'bg-[#0b1424] text-[#f6f3ed]' : 'bg-[#fbf7f2] text-[#152238]'
+            isDark
+              ? 'bg-[#0b1424] text-[#f6f3ed]'
+              : 'bg-gradient-to-br from-[#fdf7f2] via-[#f6f9fe] to-[#effaf4] text-[#111d33]'
           }`}
         >
           {/* Day / Night Sky Ambient Backdrop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-32 -left-32 w-[420px] h-[420px] rounded-full bg-[#fdece2]/85 dark:bg-[#f3c26b]/12 blur-3xl"
+            className="pointer-events-none absolute -top-32 -left-32 w-[460px] h-[460px] rounded-full bg-[#ffd8be]/55 dark:bg-[#f3c26b]/14 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 -right-32 w-[420px] h-[420px] rounded-full bg-[#dcecfb]/80 dark:bg-sky-500/12 blur-3xl"
+            className="pointer-events-none absolute -bottom-32 -right-32 w-[460px] h-[460px] rounded-full bg-[#c4e3fd]/55 dark:bg-sky-500/14 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[340px] rounded-full bg-[#fae7be]/55 dark:bg-emerald-500/8 blur-3xl"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[360px] rounded-full bg-[#fde8ba]/45 dark:bg-emerald-500/10 blur-3xl"
           />
 
-          {/* Starry Fireflies in Dark Mode */}
-          {isDark && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-              {[
-                { top: '14%', left: '22%', d: '2.4s' },
-                { top: '24%', left: '78%', d: '3.1s' },
-                { top: '68%', left: '16%', d: '2.9s' },
-                { top: '74%', left: '84%', d: '2.2s' },
-                { top: '42%', left: '12%', d: '3.5s' },
-                { top: '38%', left: '88%', d: '2.7s' },
-              ].map((star, i) => (
-                <span
-                  key={i}
-                  className="absolute w-1.5 h-1.5 rounded-full bg-[#f3c26b]/80 animate-pulse"
-                  style={{ top: star.top, left: star.left, animationDuration: star.d }}
-                />
-              ))}
-            </div>
-          )}
+          {/* Sunlit Bokeh Motes (Light) / Starry Fireflies (Dark) */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            {[
+              { top: '14%', left: '22%', d: '2.4s', lightColor: 'bg-[#e7763e]/45' },
+              { top: '24%', left: '78%', d: '3.1s', lightColor: 'bg-[#3c8ed1]/45' },
+              { top: '68%', left: '16%', d: '2.9s', lightColor: 'bg-[#2d8f61]/45' },
+              { top: '74%', left: '84%', d: '2.2s', lightColor: 'bg-[#e59c30]/50' },
+              { top: '42%', left: '12%', d: '3.5s', lightColor: 'bg-[#d85a86]/40' },
+              { top: '38%', left: '88%', d: '2.7s', lightColor: 'bg-[#4b65b8]/45' },
+            ].map((star, i) => (
+              <span
+                key={i}
+                className={`absolute rounded-full animate-pulse ${
+                  isDark
+                    ? 'w-1.5 h-1.5 bg-[#f3c26b]/80'
+                    : `w-2.5 h-2.5 ${star.lightColor}`
+                }`}
+                style={{ top: star.top, left: star.left, animationDuration: star.d }}
+              />
+            ))}
+          </div>
 
           {/* Top Controls: Language + Subtle Skip */}
           <div className="absolute top-5 right-5 z-20 flex items-center gap-2">

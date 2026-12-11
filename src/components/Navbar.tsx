@@ -37,7 +37,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#fbf7f2]/90 dark:bg-[#0b1424]/90 border-b border-[var(--border-hairline)] shadow-[0_6px_24px_-14px_rgba(21,34,56,0.18)] transition-colors">
+    <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/74 dark:bg-[#0b1424]/82 border-b border-[var(--border-hairline)] shadow-[0_6px_24px_-14px_rgba(17,29,51,0.14)] transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
         {/* Zone 1: Brand Wordmark */}
         <button

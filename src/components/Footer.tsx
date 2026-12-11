@@ -28,7 +28,7 @@ export function Footer() {
   const visibleSocials = content.socials.filter((s) => s.visible);
 
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-white/60 dark:bg-[#0d1729] mt-8">
+    <footer className="relative z-10 border-t border-[var(--border-hairline)] bg-white/75 dark:bg-[#0d1729]/85 backdrop-blur-md mt-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           {/* Brand & Motto */}

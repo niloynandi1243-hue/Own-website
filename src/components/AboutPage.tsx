@@ -80,10 +80,6 @@ export function AboutPage() {
 
   return (
     <main className="relative overflow-hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-[75vh]">
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -top-20 -right-24 w-80 h-80 rounded-full blur-3xl -z-10 ${stepTheme.haloBgClass}`}
-      />
       <PageBackHeader currentLabel={t.nav.about} />
 
       <motion.div
@@ -93,14 +89,14 @@ export function AboutPage() {
         className="space-y-8"
       >
         {/* Main Portrait & Heartfelt Story Card */}
-        <section className="card-depth-soft rounded-[32px] sm:rounded-[38px] bg-white/95 dark:bg-[#121f36] p-6 sm:p-10 lg:p-12">
+        <section className="card-depth-soft rounded-[32px] sm:rounded-[38px] bg-white/76 dark:bg-[#121f36]/84 backdrop-blur-xl p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-4 space-y-4">
               <div
                 data-bird-perch="about-portrait"
                 data-bird-perch-primary="true"
                 data-bird-perch-pos="frame-top-right"
-                className="card-depth p-2 rounded-[32px] bg-[#fbf7f2] dark:bg-[#162540] max-w-[300px] mx-auto lg:max-w-none"
+                className="card-depth p-2 rounded-[32px] bg-white/80 dark:bg-[#162540] max-w-[300px] mx-auto lg:max-w-none"
               >
                 <div className="relative aspect-[4/4.6] rounded-[24px] overflow-hidden bg-[#f5efe6] dark:bg-[#0b1424] shadow-inner">
                   <SmartPhoto
@@ -155,7 +151,7 @@ export function AboutPage() {
         </section>
 
         {/* Clear Overview Box — Zero Confusion with recessed tactile detail wells */}
-        <section className="card-depth rounded-[32px] bg-white/90 dark:bg-[#121f36]/95 p-6 sm:p-9 space-y-6" data-bird-perch="about-overview">
+        <section className="card-depth rounded-[32px] bg-white/76 dark:bg-[#121f36]/84 backdrop-blur-xl p-6 sm:p-9 space-y-6" data-bird-perch="about-overview">
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#d4efe0] text-[#196640] border border-[#2d8f61]/30 dark:bg-emerald-400/20 dark:text-emerald-300 dark:border-emerald-400/30">
               <Sparkles className="w-3.5 h-3.5" />
@@ -170,7 +166,7 @@ export function AboutPage() {
               return (
                 <div
                   key={item.label}
-                  className="surface-recessed rounded-2xl p-4 bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] flex items-start gap-3.5"
+                  className="surface-recessed rounded-2xl p-4 bg-white/70 dark:bg-[#162540] border border-[var(--border-hairline)] flex items-start gap-3.5"
                 >
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${item.badgeBg}`}
@@ -191,7 +187,7 @@ export function AboutPage() {
           </div>
 
           {hasPublishedPersonal && (
-            <div className="surface-recessed rounded-2xl p-5 bg-[#f5efe6] dark:bg-[#0b1424]/70 border border-[var(--border-hairline)] space-y-2">
+            <div className="surface-recessed rounded-2xl p-5 bg-white/70 dark:bg-[#0b1424]/70 border border-[var(--border-hairline)] space-y-2">
               <p className="text-xs font-bold uppercase tracking-wider text-[#6e798c] dark:text-slate-400">
                 {t.personal.sectionTitle}
               </p>
