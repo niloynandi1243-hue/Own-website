@@ -3,18 +3,26 @@ import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import {
   ArrowLeft,
   CheckCircle2,
+  ExternalLink,
   Eye,
   EyeOff,
   LogIn,
   LogOut,
   Plus,
+  RotateCcw,
   Save,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
 import { useApp } from '../../contexts/AppContext';
-import { db, handleFirestoreError, OperationType } from '../../lib/firebase';
-import type { SiteContent, SocialPlatform } from '../../types/portfolio';
+import { DEFAULT_SITE_CONTENT } from '../../data/defaultContent';
+import {
+  buildFirestoreErrorInfo,
+  db,
+  formatFirestoreErrorMessage,
+  OperationType,
+} from '../../lib/firebase';
+import type { PublishedPersonal, SiteContent, SocialPlatform } from '../../types/portfolio';
 import {
   BiInput,
   IconSelector,
@@ -41,10 +49,13 @@ type AdminTab =
 export function AdminPage() {
   const {
     authReady,
+    authBusy,
+    isEmbeddedIframe,
     user,
     isAdmin,
     authError,
     signInWithGoogle,
+    signInWithGoogleRedirect,
     signOutUser,
     content,
     t,
@@ -57,6 +68,7 @@ export function AdminPage() {
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveState, setSaveState] = useState<'idle' | 'saved' | 'error'>('idle');
+  const [saveErrorDetail, setSaveErrorDetail] = useState('');
 
   useEffect(() => {
     if (!dirty) {
@@ -68,25 +80,104 @@ export function AdminPage() {
     setDraft((prev) => updater(prev));
     setDirty(true);
     setSaveState('idle');
+    setSaveErrorDetail('');
+  };
+
+  const stripUndefinedDeep = <T,>(val: T): T => {
+    if (Array.isArray(val)) {
+      return val.map((item) => stripUndefinedDeep(item)) as unknown as T;
+    }
+    if (val && typeof val === 'object') {
+      const out: Record<string, unknown> = {};
+      Object.entries(val as Record<string, unknown>).forEach(([k, v]) => {
+        if (v !== undefined) {
+          out[k] = stripUndefinedDeep(v);
+        }
+      });
+      return out as T;
+    }
+    return val;
+  };
+
+  const sanitizePublishedPersonal = (raw?: PublishedPersonal): PublishedPersonal => {
+    const clean: PublishedPersonal = {};
+    if (raw?.dob && (typeof raw.dob.en === 'string' || typeof raw.dob.bn === 'string')) {
+      clean.dob = {
+        en: String(raw.dob.en || '').slice(0, 120),
+        bn: String(raw.dob.bn || '').slice(0, 120),
+      };
+    }
+    if (raw?.village && (typeof raw.village.en === 'string' || typeof raw.village.bn === 'string')) {
+      clean.village = {
+        en: String(raw.village.en || '').slice(0, 300),
+        bn: String(raw.village.bn || '').slice(0, 300),
+      };
+    }
+    if (
+      raw?.fatherName &&
+      (typeof raw.fatherName.en === 'string' || typeof raw.fatherName.bn === 'string')
+    ) {
+      clean.fatherName = {
+        en: String(raw.fatherName.en || '').slice(0, 160),
+        bn: String(raw.fatherName.bn || '').slice(0, 160),
+      };
+    }
+    if (
+      raw?.motherName &&
+      (typeof raw.motherName.en === 'string' || typeof raw.motherName.bn === 'string')
+    ) {
+      clean.motherName = {
+        en: String(raw.motherName.en || '').slice(0, 160),
+        bn: String(raw.motherName.bn || '').slice(0, 160),
+      };
+    }
+    return clean;
   };
 
   const persistSiteContent = async (nextContent: SiteContent) => {
     setSaving(true);
     setSaveState('idle');
+    setSaveErrorDetail('');
     const path = 'site_content/main';
     try {
-      const payload: SiteContent = {
-        ...nextContent,
-        version: 1,
-        updatedAt: serverTimestamp(),
+      const cleanBrand = {
+        en: String(nextContent.brand?.en || '').slice(0, 80),
+        bn: String(nextContent.brand?.bn || '').slice(0, 80),
       };
-      await setDoc(doc(db, 'site_content', 'main'), payload);
-      setDraft(nextContent);
+      const cleanSocials = (Array.isArray(nextContent.socials) ? nextContent.socials : []).slice(0, 12);
+      const cleanPublished = sanitizePublishedPersonal(nextContent.publishedPersonal);
+
+      const cleanBase: SiteContent = {
+        version: 1,
+        brand: cleanBrand,
+        hero: stripUndefinedDeep(nextContent.hero),
+        notes: stripUndefinedDeep(nextContent.notes),
+        about: stripUndefinedDeep(nextContent.about),
+        whatIDo: stripUndefinedDeep(nextContent.whatIDo),
+        journey: stripUndefinedDeep(nextContent.journey),
+        hobbies: stripUndefinedDeep(nextContent.hobbies),
+        gallery: stripUndefinedDeep(nextContent.gallery),
+        connect: stripUndefinedDeep(nextContent.connect),
+        contact: stripUndefinedDeep(nextContent.contact),
+        socials: stripUndefinedDeep(cleanSocials),
+        footer: stripUndefinedDeep(nextContent.footer),
+        publishedPersonal: cleanPublished,
+      };
+
+      await setDoc(doc(db, 'site_content', 'main'), {
+        ...cleanBase,
+        updatedAt: serverTimestamp(),
+      });
+      setDraft(cleanBase);
       setDirty(false);
       setSaveState('saved');
     } catch (err) {
+      console.error(
+        'Firestore Error: ',
+        JSON.stringify(buildFirestoreErrorInfo(err, OperationType.WRITE, path))
+      );
       setSaveState('error');
-      handleFirestoreError(err, OperationType.WRITE, path);
+      setSaveErrorDetail(formatFirestoreErrorMessage(err, lang));
     } finally {
       setSaving(false);
     }
@@ -103,10 +194,15 @@ export function AdminPage() {
 
   // Gate 1: Not signed in
   if (!user) {
+    const standaloneAdminUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}#/admin`
+        : '#/admin';
+
     return (
       <main className="min-h-[72vh] flex items-center justify-center p-4 sm:p-6">
-        <div className="max-w-md w-full rounded-[32px] bg-white dark:bg-[#121f36] border border-[var(--border-hairline)] shadow-[var(--shadow-soft)] p-8 text-center space-y-5">
-          <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-[#fdece2] text-[#e7763e] dark:bg-[#f3c26b]/15 dark:text-[#f3c26b]">
+        <div className="card-depth max-w-md w-full rounded-[32px] bg-white dark:bg-[#121f36] p-8 text-center space-y-5">
+          <div className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-[#fdece2] text-[#e7763e] dark:bg-[#f3c26b]/15 dark:text-[#f3c26b] shadow-inner">
             <ShieldCheck className="w-7 h-7" />
           </div>
           <div className="space-y-2">
@@ -115,19 +211,54 @@ export function AdminPage() {
             </h1>
             <p className="text-sm text-[#4a5568] dark:text-slate-300">{t.auth.adminGateDesc}</p>
           </div>
+
           {authError && (
-            <p className="text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 p-3 rounded-xl">
+            <div className="text-xs leading-relaxed text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/12 border border-rose-200/80 dark:border-rose-400/20 p-3.5 rounded-2xl text-left">
               {authError}
-            </p>
+            </div>
           )}
-          <button
-            type="button"
-            onClick={() => void signInWithGoogle()}
-            className="w-full h-12 rounded-full inline-flex items-center justify-center gap-2.5 text-sm font-semibold bg-[#152238] text-white hover:bg-[#1f3152] dark:bg-[#f3c26b] dark:text-[#0b1424] cursor-pointer"
-          >
-            <LogIn className="w-4 h-4" />
-            <span>{t.auth.signInGoogle}</span>
-          </button>
+
+          <div className="space-y-2.5">
+            <button
+              type="button"
+              disabled={authBusy}
+              onClick={() => void signInWithGoogle()}
+              className="btn-depth btn-depth-terracotta w-full h-12 rounded-full inline-flex items-center justify-center gap-2.5 text-sm font-semibold cursor-pointer disabled:opacity-60"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>{t.auth.signInGoogle}</span>
+            </button>
+
+            {isEmbeddedIframe ? (
+              <a
+                href={standaloneAdminUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-depth btn-depth-sky w-full h-11 rounded-full inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>
+                  {lang === 'bn'
+                    ? 'নতুন ট্যাবে খুলে সাইন ইন করুন'
+                    : 'Open in New Tab to Sign In'}
+                </span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void signInWithGoogleRedirect()}
+                className="btn-depth btn-depth-emerald w-full h-11 rounded-full inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-60"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>
+                  {lang === 'bn'
+                    ? 'পপ-আপ ছাড়াই সাইন ইন (Redirect)'
+                    : 'Sign in without Popup (Full Page)'}
+                </span>
+              </button>
+            )}
+          </div>
         </div>
       </main>
     );
@@ -172,17 +303,17 @@ export function AdminPage() {
     );
   }
 
-  const tabItems: Array<{ key: AdminTab; label: string }> = [
-    { key: 'general', label: t.admin.tabs.general },
-    { key: 'about', label: t.admin.tabs.about },
-    { key: 'whatIDo', label: t.admin.tabs.whatIDo },
-    { key: 'journey', label: t.admin.tabs.journey },
-    { key: 'hobbies', label: t.admin.tabs.hobbies },
-    { key: 'gallery', label: t.admin.tabs.gallery },
-    { key: 'connect', label: t.admin.tabs.connect },
-    { key: 'media', label: t.admin.tabs.media },
-    { key: 'privacy', label: t.admin.tabs.privacy },
-    { key: 'messages', label: t.admin.tabs.messages },
+  const tabItems: Array<{ key: AdminTab; label: string; activeBtn: string }> = [
+    { key: 'general', label: t.admin.tabs.general, activeBtn: 'btn-depth-terracotta' },
+    { key: 'about', label: t.admin.tabs.about, activeBtn: 'btn-depth-terracotta' },
+    { key: 'whatIDo', label: t.admin.tabs.whatIDo, activeBtn: 'btn-depth-sky' },
+    { key: 'journey', label: t.admin.tabs.journey, activeBtn: 'btn-depth-emerald' },
+    { key: 'hobbies', label: t.admin.tabs.hobbies, activeBtn: 'btn-depth-blush' },
+    { key: 'gallery', label: t.admin.tabs.gallery, activeBtn: 'btn-depth-amber' },
+    { key: 'connect', label: t.admin.tabs.connect, activeBtn: 'btn-depth-indigo' },
+    { key: 'media', label: t.admin.tabs.media, activeBtn: 'btn-depth-amber' },
+    { key: 'privacy', label: t.admin.tabs.privacy, activeBtn: 'btn-depth-blush' },
+    { key: 'messages', label: t.admin.tabs.messages, activeBtn: 'btn-depth-indigo' },
   ];
 
   const showGlobalSaveBar =
@@ -191,9 +322,9 @@ export function AdminPage() {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-[80vh] space-y-6">
       {/* Top Admin Header */}
-      <div className="rounded-[28px] bg-white dark:bg-[#121f36] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="card-depth rounded-[28px] bg-white dark:bg-[#121f36] p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#26734d] dark:text-emerald-300">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#196640] dark:text-emerald-300">
             <ShieldCheck className="w-4 h-4" />
             <span>{user.email}</span>
           </div>
@@ -207,28 +338,45 @@ export function AdminPage() {
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-xs sm:text-sm font-medium border border-[var(--border-hairline)] bg-[#fbf7f2] dark:bg-[#162540] cursor-pointer"
+            className="btn-depth btn-depth-slate inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{t.admin.backToSite}</span>
           </button>
 
           {showGlobalSaveBar && (
-            <button
-              type="button"
-              disabled={saving}
-              onClick={() => void persistSiteContent(draft)}
-              className="inline-flex items-center gap-2 h-10 px-5 rounded-full text-xs sm:text-sm font-semibold bg-[#152238] text-white hover:bg-[#1f3152] dark:bg-[#f3c26b] dark:text-[#0b1424] cursor-pointer disabled:opacity-60"
-            >
-              <Save className="w-4 h-4" />
-              <span>{saving ? t.admin.saving : t.admin.saveAll}</span>
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setDraft({
+                    ...DEFAULT_SITE_CONTENT,
+                    publishedPersonal: draft.publishedPersonal,
+                  });
+                  setDirty(true);
+                  setSaveState('idle');
+                }}
+                className="btn-depth btn-depth-amber inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? 'ডিফল্ট লেখা লোড করুন' : 'Load Default Copy'}</span>
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => void persistSiteContent(draft)}
+                className="btn-depth btn-depth-emerald inline-flex items-center gap-2 h-10 px-5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-60"
+              >
+                <Save className="w-4 h-4" />
+                <span>{saving ? t.admin.saving : t.admin.saveAll}</span>
+              </button>
+            </>
           )}
 
           <button
             type="button"
             onClick={() => void signOutUser()}
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-xs sm:text-sm font-medium border border-[var(--border-hairline)] hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600 dark:text-rose-300 cursor-pointer"
+            className="btn-depth btn-depth-blush inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>{t.auth.signOut}</span>
@@ -238,20 +386,33 @@ export function AdminPage() {
 
       {/* Save Status Banner */}
       {(dirty || saveState !== 'idle') && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#121f36] border border-[var(--border-hairline)] text-xs sm:text-sm">
+        <div className="card-depth flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-[#121f36] text-xs sm:text-sm">
           {saveState === 'saved' && (
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#26734d] dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#196640] dark:text-emerald-300">
               <CheckCircle2 className="w-4 h-4" />
               <span>{t.admin.savedSuccess}</span>
             </span>
           )}
           {saveState === 'error' && (
-            <span className="font-medium text-rose-600 dark:text-rose-400">{t.admin.saveError}</span>
+            <span className="font-medium text-rose-600 dark:text-rose-400">
+              {saveErrorDetail || t.admin.saveError}
+            </span>
           )}
           {dirty && saveState === 'idle' && (
-            <span className="font-medium text-[#e7763e] dark:text-[#f3c26b]">
+            <span className="font-medium text-[#d9622a] dark:text-[#f3c26b]">
               {t.admin.unsavedChanges}
             </span>
+          )}
+          {showGlobalSaveBar && dirty && (
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => void persistSiteContent(draft)}
+              className="btn-depth btn-depth-emerald inline-flex items-center gap-1.5 h-8 px-4 rounded-full text-xs font-semibold cursor-pointer disabled:opacity-60"
+            >
+              <Save className="w-3.5 h-3.5" />
+              <span>{saving ? t.admin.saving : t.admin.saveAll}</span>
+            </button>
           )}
         </div>
       )}
@@ -263,10 +424,8 @@ export function AdminPage() {
             key={tab.key}
             type="button"
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-              activeTab === tab.key
-                ? 'bg-[#152238] text-white dark:bg-[#f3c26b] dark:text-[#0b1424]'
-                : 'bg-white dark:bg-[#121f36] text-[#4a5568] dark:text-slate-300 border border-[var(--border-hairline)] hover:border-[#e7763e]/50'
+            className={`btn-depth px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer ${
+              activeTab === tab.key ? tab.activeBtn : 'btn-depth-slate'
             }`}
           >
             {tab.label}
@@ -275,7 +434,7 @@ export function AdminPage() {
       </div>
 
       {/* Active Tab Content */}
-      <div className="rounded-[28px] bg-white dark:bg-[#121f36] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-5 sm:p-8">
+      <div className="card-depth-soft rounded-[28px] bg-white dark:bg-[#121f36] p-5 sm:p-8">
         {/* TAB 1: GENERAL / HERO / NOTES */}
         {activeTab === 'general' && (
           <div className="space-y-8">
@@ -1734,18 +1893,24 @@ export function AdminPage() {
 
         {showGlobalSaveBar && (
           <div className="mt-8 pt-6 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs text-[#6e798c] dark:text-slate-400">
-              {saveState === 'saved'
-                ? t.admin.savedSuccess
-                : dirty
-                  ? t.admin.unsavedChanges
-                  : ''}
+            <span className="text-xs sm:text-sm font-medium">
+              {saveState === 'saved' ? (
+                <span className="text-[#26734d] dark:text-emerald-300">{t.admin.savedSuccess}</span>
+              ) : saveState === 'error' ? (
+                <span className="text-rose-600 dark:text-rose-400">
+                  {saveErrorDetail || t.admin.saveError}
+                </span>
+              ) : dirty ? (
+                <span className="text-[#e7763e] dark:text-[#f3c26b]">{t.admin.unsavedChanges}</span>
+              ) : (
+                ''
+              )}
             </span>
             <button
               type="button"
               disabled={saving}
               onClick={() => void persistSiteContent(draft)}
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-full text-sm font-semibold bg-[#152238] text-white hover:bg-[#1f3152] dark:bg-[#f3c26b] dark:text-[#0b1424] cursor-pointer disabled:opacity-60"
+              className="btn-depth btn-depth-emerald inline-flex items-center gap-2 h-11 px-6 rounded-full text-sm font-semibold cursor-pointer disabled:opacity-60"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? t.admin.saving : t.admin.saveAll}</span>

@@ -1,7 +1,22 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import {
+  getRedirectResult,
+  onAuthStateChanged,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut,
+  type User,
+} from 'firebase/auth';
 import { collection, doc, limit, onSnapshot, query, where } from 'firebase/firestore';
-import { ADMIN_EMAIL, auth, db, googleProvider, handleFirestoreError, OperationType } from '../lib/firebase';
+import {
+  ADMIN_EMAIL,
+  auth,
+  buildFirestoreErrorInfo,
+  db,
+  formatAuthErrorMessage,
+  googleProvider,
+  OperationType,
+} from '../lib/firebase';
 import { DEFAULT_SITE_CONTENT } from '../data/defaultContent';
 import { UI_STRINGS, type UiStrings } from '../i18n/uiStrings';
 import type { BiText, Language, MediaDocument, RouteView, SiteContent, ThemeMode } from '../types/portfolio';
@@ -16,11 +31,16 @@ interface AppContextValue {
   toggleTheme: () => void;
   route: RouteView;
   navigate: (route: RouteView, sectionId?: string) => void;
+  goBack: () => void;
+  canGoBack: boolean;
   authReady: boolean;
+  authBusy: boolean;
+  isEmbeddedIframe: boolean;
   user: User | null;
   isAdmin: boolean;
   authError: string | null;
   signInWithGoogle: () => Promise<void>;
+  signInWithGoogleRedirect: () => Promise<void>;
   signOutUser: () => Promise<void>;
   content: SiteContent;
   contentLoadedFromDb: boolean;
@@ -33,6 +53,10 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 function parseHashRoute(): RouteView {
   const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0].toLowerCase();
+  if (hash === 'about') return 'about';
+  if (hash === 'what-i-do') return 'what-i-do';
+  if (hash === 'journey') return 'journey';
+  if (hash === 'hobbies') return 'hobbies';
   if (hash === 'gallery') return 'gallery';
   if (hash === 'contact') return 'contact';
   if (hash === 'admin') return 'admin';
@@ -103,12 +127,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>(getInitialLanguage);
   const [theme, setThemeState] = useState<ThemeMode>(getInitialTheme);
   const [route, setRoute] = useState<RouteView>(parseHashRoute);
+  const [historyStack, setHistoryStack] = useState<RouteView[]>([parseHashRoute()]);
   const [authReady, setAuthReady] = useState(false);
+  const [authBusy, setAuthBusy] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
   const [content, setContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
   const [contentLoadedFromDb, setContentLoadedFromDb] = useState(false);
   const [mediaMap, setMediaMap] = useState<Record<string, MediaDocument>>({});
+
+  const isEmbeddedIframe = useMemo(() => {
+    try {
+      return typeof window !== 'undefined' && window.self !== window.top;
+    } catch {
+      return true;
+    }
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-lang', lang);
@@ -135,13 +169,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const handleHashChange = () => {
-      setRoute(parseHashRoute());
+      const next = parseHashRoute();
+      setRoute(next);
+      setHistoryStack((prev) => {
+        if (prev[prev.length - 1] === next) return prev;
+        return [...prev.slice(-19), next];
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   useEffect(() => {
+    void getRedirectResult(auth).catch((err) => {
+      setAuthError(formatAuthErrorMessage(err, getInitialLanguage()));
+    });
     const unsub = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
@@ -149,7 +192,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return unsub;
   }, []);
 
-  const isAdmin = Boolean(user && user.email === ADMIN_EMAIL && user.emailVerified);
+  const isAdmin = Boolean(
+    user && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase() && user.emailVerified
+  );
 
   // Live site content listener
   useEffect(() => {
@@ -167,7 +212,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
       },
       (error) => {
-        handleFirestoreError(error, OperationType.GET, path);
+        console.error('Firestore Error: ', JSON.stringify(buildFirestoreErrorInfo(error, OperationType.GET, path)));
       }
     );
     return unsubscribe;
@@ -192,7 +237,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setMediaMap(nextMap);
       },
       (error) => {
-        handleFirestoreError(error, OperationType.LIST, path);
+        console.error('Firestore Error: ', JSON.stringify(buildFirestoreErrorInfo(error, OperationType.LIST, path)));
       }
     );
     return unsubscribe;
@@ -216,6 +261,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       window.location.hash = targetHash;
     }
     setRoute(nextRoute);
+    setHistoryStack((prev) => {
+      if (prev[prev.length - 1] === nextRoute) return prev;
+      return [...prev.slice(-19), nextRoute];
+    });
     if (sectionId) {
       setTimeout(() => {
         const el = document.getElementById(sectionId);
@@ -228,15 +277,60 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const goBack = useCallback(() => {
+    if (historyStack.length > 1) {
+      const nextStack = historyStack.slice(0, -1);
+      const targetRoute = nextStack[nextStack.length - 1] || 'home';
+      const targetHash = targetRoute === 'home' ? '#/' : `#/${targetRoute}`;
+      setHistoryStack(nextStack);
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+      setRoute(targetRoute);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('home');
+    }
+  }, [historyStack, navigate]);
+
+  const canGoBack = historyStack.length > 1;
+
+  const signInWithGoogleRedirect = useCallback(async () => {
+    setAuthError(null);
+    setAuthBusy(true);
+    try {
+      await signInWithRedirect(auth, googleProvider);
+    } catch (err) {
+      setAuthError(formatAuthErrorMessage(err, lang));
+      setAuthBusy(false);
+    }
+  }, [lang]);
+
   const signInWithGoogle = useCallback(async () => {
     setAuthError(null);
+    setAuthBusy(true);
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setAuthError(msg);
+      const code = (err as { code?: string })?.code || '';
+      if (
+        !isEmbeddedIframe &&
+        (code.includes('auth/popup-blocked') ||
+          code.includes('auth/operation-not-supported-in-this-environment'))
+      ) {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectErr) {
+          setAuthError(formatAuthErrorMessage(redirectErr, lang));
+          return;
+        }
+      }
+      setAuthError(formatAuthErrorMessage(err, lang));
+    } finally {
+      setAuthBusy(false);
     }
-  }, []);
+  }, [isEmbeddedIframe, lang]);
 
   const signOutUser = useCallback(async () => {
     setAuthError(null);
@@ -274,11 +368,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       toggleTheme,
       route,
       navigate,
+      goBack,
+      canGoBack,
       authReady,
+      authBusy,
+      isEmbeddedIframe,
       user,
       isAdmin,
       authError,
       signInWithGoogle,
+      signInWithGoogleRedirect,
       signOutUser,
       content,
       contentLoadedFromDb,
@@ -296,11 +395,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       toggleTheme,
       route,
       navigate,
+      goBack,
+      canGoBack,
       authReady,
+      authBusy,
+      isEmbeddedIframe,
       user,
       isAdmin,
       authError,
       signInWithGoogle,
+      signInWithGoogleRedirect,
       signOutUser,
       content,
       contentLoadedFromDb,

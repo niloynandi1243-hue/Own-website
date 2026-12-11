@@ -2,7 +2,12 @@ import { useState, type ChangeEvent } from 'react';
 import { deleteDoc, doc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { Eye, EyeOff, ImagePlus, Trash2, Upload } from 'lucide-react';
 import { useApp } from '../../contexts/AppContext';
-import { db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import {
+  buildFirestoreErrorInfo,
+  db,
+  formatFirestoreErrorMessage,
+  OperationType,
+} from '../../lib/firebase';
 import { compressImageForFirestore } from '../../lib/imageCompression';
 import type { MediaDocument } from '../../types/portfolio';
 
@@ -46,7 +51,11 @@ export function MediaManagerTab() {
       setCategory('');
     } catch (err) {
       const msg = err instanceof Error ? err.message : t.admin.mediaSection.sizeLimitWarning;
-      setErrorMsg(msg.includes('700 KB') ? t.admin.mediaSection.sizeLimitWarning : msg);
+      setErrorMsg(
+        msg.includes('700 KB')
+          ? t.admin.mediaSection.sizeLimitWarning
+          : formatFirestoreErrorMessage(err, lang)
+      );
     } finally {
       setUploading(false);
     }
@@ -54,22 +63,32 @@ export function MediaManagerTab() {
 
   const togglePublic = async (item: MediaDocument) => {
     const path = `media/${item.id}`;
+    setErrorMsg('');
     try {
       await updateDoc(doc(db, 'media', item.id), {
         isPublic: !item.isPublic,
         updatedAt: serverTimestamp(),
       });
     } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, path);
+      console.error(
+        'Firestore Error: ',
+        JSON.stringify(buildFirestoreErrorInfo(err, OperationType.UPDATE, path))
+      );
+      setErrorMsg(formatFirestoreErrorMessage(err, lang));
     }
   };
 
   const removeMedia = async (item: MediaDocument) => {
     const path = `media/${item.id}`;
+    setErrorMsg('');
     try {
       await deleteDoc(doc(db, 'media', item.id));
     } catch (err) {
-      handleFirestoreError(err, OperationType.DELETE, path);
+      console.error(
+        'Firestore Error: ',
+        JSON.stringify(buildFirestoreErrorInfo(err, OperationType.DELETE, path))
+      );
+      setErrorMsg(formatFirestoreErrorMessage(err, lang));
     }
   };
 

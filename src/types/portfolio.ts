@@ -1,6 +1,14 @@
 export type Language = 'en' | 'bn';
 export type ThemeMode = 'light' | 'dark';
-export type RouteView = 'home' | 'gallery' | 'contact' | 'admin';
+export type RouteView =
+  | 'home'
+  | 'about'
+  | 'what-i-do'
+  | 'journey'
+  | 'hobbies'
+  | 'gallery'
+  | 'contact'
+  | 'admin';
 
 export interface BiText {
   en: string;

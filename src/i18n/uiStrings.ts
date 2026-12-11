@@ -12,6 +12,39 @@ export interface UiStrings {
     contactMe: string;
     menu: string;
     closeMenu: string;
+    back: string;
+    backToHome: string;
+    previous: string;
+    next: string;
+  };
+  pages: {
+    exploreKicker: string;
+    exploreHeading: string;
+    exploreSubtitle: string;
+    openPage: string;
+    aboutSummary: string;
+    whatIDoSummary: string;
+    journeySummary: string;
+    hobbiesSummary: string;
+    gallerySummary: string;
+    atAGlanceTitle: string;
+    atAGlanceDesc: string;
+    nicknameLabel: string;
+    nicknameValue: string;
+    currentStatusLabel: string;
+    currentStatusValue: string;
+    campusLabel: string;
+    campusValue: string;
+    hometownLabel: string;
+    teachingLabel: string;
+    teachingValue: string;
+    familyLabel: string;
+    valuesLabel: string;
+    whatIDoIntro: string;
+    journeyIntro: string;
+    hobbiesIntro: string;
+    hobbiesAlbumPrompt: string;
+    viewGalleryBtn: string;
   };
   theme: {
     toDark: string;
@@ -229,6 +262,50 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       contactMe: 'Contact me',
       menu: 'Menu',
       closeMenu: 'Close menu',
+      back: 'Back',
+      backToHome: 'Back to Home',
+      previous: 'Previous',
+      next: 'Next',
+    },
+    pages: {
+      exploreKicker: 'EXPLORE SECTIONS',
+      exploreHeading: 'Step Into Each Chapter',
+      exploreSubtitle:
+        'Everything is neatly organized into separate pages—click any card to read calmly and return anytime.',
+      openPage: 'Open page',
+      aboutSummary:
+        'Who I am, where I grew up, my current DVM 1st-year study at GAU, and the values guiding my journey.',
+      whatIDoSummary:
+        'Veterinary medicine studies, 2 years of teaching students, animal welfare, and human awareness.',
+      journeySummary:
+        'Step-by-step education path: GAU (Session 2025-26), Shahid Smrity Govt College (HSC 2025), and Jhanka Bazar High School (SSC 2023).',
+      hobbiesSummary:
+        'Peaceful moments outside classes: music, gaming, travelling with loved ones, and watching dance.',
+      gallerySummary:
+        'Portraits and everyday moments from my student life and campus days.',
+      atAGlanceTitle: 'Clear Overview · At a Glance',
+      atAGlanceDesc:
+        'So every detail is easy to understand without any confusion:',
+      nicknameLabel: 'Nickname',
+      nicknameValue: 'Gupykanta / Niloy',
+      currentStatusLabel: 'Current Status',
+      currentStatusValue:
+        '1st-Year Undergraduate Student (DVM, Session 2025-26) — studying to become a veterinarian & teacher',
+      campusLabel: 'University Campus (Current)',
+      campusValue: 'Gazipur Agricultural University (GAU), Salna, Gazipur',
+      hometownLabel: 'Hometown (School & College)',
+      teachingLabel: 'Teaching Background',
+      teachingValue: '2 years of mentoring & teaching students alongside studies',
+      familyLabel: 'Family',
+      valuesLabel: 'Guiding Values',
+      whatIDoIntro:
+        'Every day balances learning veterinary science, sharing knowledge with younger students, and staying rooted in compassion and awareness.',
+      journeyIntro:
+        'From school days in Muktagacha, Mymensingh to university life at Salna, Gazipur—each milestone clearly arranged below.',
+      hobbiesIntro:
+        'Outside textbooks and classrooms, these simple joys keep my mind calm, curious, and connected with the people I care about.',
+      hobbiesAlbumPrompt: 'Want to see a few moments captured in photos?',
+      viewGalleryBtn: 'Visit Photo Gallery',
     },
     theme: {
       toDark: 'Switch to dark mode',
@@ -444,6 +521,50 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       contactMe: 'যোগাযোগ করুন',
       menu: 'মেনু',
       closeMenu: 'মেনু বন্ধ করুন',
+      back: 'ফিরে যান',
+      backToHome: 'হোমে ফিরুন',
+      previous: 'আগের পাতা',
+      next: 'পরের পাতা',
+    },
+    pages: {
+      exploreKicker: 'অধ্যায়সমূহ',
+      exploreHeading: 'আলাদা আলাদা পাতায় জানুন আমার কথা',
+      exploreSubtitle:
+        'যাতে পড়তে ও বুঝতে কোনো অসুবিধা না হয়, তাই প্রতিটি অংশ আলাদা পাতায় সাজানো হয়েছে—যেটি জানতে চান সেটি খুলুন এবং সহজেই ফিরে আসুন।',
+      openPage: 'বিস্তারিত দেখুন',
+      aboutSummary:
+        'আমার পরিচয়, জন্মস্থান ও বিশ্ববিদ্যালয়ের স্পষ্ট পার্থক্য, লক্ষ্য এবং প্রাতিষ্ঠানিক অর্জন।',
+      whatIDoSummary:
+        'ভেটেরিনারি মেডিসিন অধ্যয়ন, ২ বছর ধরে শিক্ষার্থীদের পড়ানো, প্রাণিস্বাস্থ্য ও মানবসচেতনতা।',
+      journeySummary:
+        'স্কুল থেকে বিশ্ববিদ্যালয়: ঝনকা বাজার উচ্চ বিদ্যালয় (২০২৩), শহীদ স্মৃতি সরকারি কলেজ (২০২৫) ও গাজীপুর কৃষি বিশ্ববিদ্যালয় (২০২৫-২৬)।',
+      hobbiesSummary:
+        'পড়াশোনার বাইরের আনন্দ: গান শোনা, গেম খেলা, প্রিয়জনদের সাথে ভ্রমণ এবং নৃত্য উপভোগ করা।',
+      gallerySummary:
+        'শিক্ষার্থী জীবন ও ব্যক্তিগত মুহূর্তের নির্বাচিত কিছু ছবি।',
+      atAGlanceTitle: 'এক নজরে স্পষ্ট পরিচিতি (কোনো বিভ্রান্তি ছাড়াই)',
+      atAGlanceDesc:
+        'সব তথ্য যেন সবার কাছে একদম পরিষ্কার থাকে, তাই মূল বিষয়গুলো আলাদাভাবে দেওয়া হলো:',
+      nicknameLabel: 'ডাকনাম',
+      nicknameValue: 'গোপীকান্ত / নিলয়',
+      currentStatusLabel: 'বর্তমান পরিচয়',
+      currentStatusValue:
+        'ডিভিএম ১ম বর্ষের স্নাতক শিক্ষার্থী (সেশন ২০২৫-২৬) — ভবিষ্যতে পশুচিকিৎসক ও শিক্ষক হওয়ার প্রস্তুতি চলছে',
+      campusLabel: 'বর্তমান বিশ্ববিদ্যালয় ক্যাম্পাস',
+      campusValue: 'গাজীপুর কৃষি বিশ্ববিদ্যালয় (GAU), সালনা, গাজীপুর',
+      hometownLabel: 'স্থায়ী শহর (স্কুল ও কলেজ)',
+      teachingLabel: 'শিক্ষাদানের অভিজ্ঞতা',
+      teachingValue: 'নিজের পড়াশোনার পাশাপাশি ২ বছর ধরে শিক্ষার্থীদের পড়ানোর অভিজ্ঞতা',
+      familyLabel: 'পরিবার',
+      valuesLabel: 'মূল্যবোধ',
+      whatIDoIntro:
+        'আমার প্রতিদিনের পথচলা গড়ে উঠেছে প্রাণিবিজ্ঞান শেখা, ছোট শিক্ষার্থীদের সহজভাবে পড়ানো আর মানবিক মূল্যবোধ চর্চার মধ্য দিয়ে।',
+      journeyIntro:
+        'ময়মনসিংহের মুক্তাগাছায় স্কুল-কলেজের দিনগুলো থেকে গাজীপুর কৃষি বিশ্ববিদ্যালয়ের প্রাঙ্গণ—প্রতিটি ধাপ নিচে সহজভাবে সাজানো হয়েছে।',
+      hobbiesIntro:
+        'পাঠ্যবইয়ের ব্যস্ততার বাইরে এই ছোট ছোট আনন্দগুলো আমাকে সতেজ রাখে এবং প্রিয় মানুষদের সাথে সুন্দর সময় উপহার দেয়।',
+      hobbiesAlbumPrompt: 'আমার কিছু মুহূর্ত ছবিতে দেখতে চান?',
+      viewGalleryBtn: 'গ্যালারি দেখুন',
     },
     theme: {
       toDark: 'ডার্ক মোড চালু করুন',

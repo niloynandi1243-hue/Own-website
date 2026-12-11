@@ -3,10 +3,13 @@ import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { CheckCircle2, GraduationCap, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
 import { SocialIcon } from './IconMapper';
+import { PageBackHeader, PageChapterFooter } from './PageNavControls';
 
 export function ContactPage() {
   const { content, pickText, t, lang } = useApp();
+  const stepTheme = STEP_THEMES.contact;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -74,8 +77,19 @@ export function ContactPage() {
   };
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 min-h-[72vh]">
+    <main className="relative overflow-hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-[75vh]">
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -top-16 -right-24 w-80 h-80 rounded-full blur-3xl -z-10 ${stepTheme.haloBgClass}`}
+      />
+      <PageBackHeader currentLabel={t.nav.contactMe} />
+
       <div className="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+        <span
+          className={`inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase border ${stepTheme.badgeClass}`}
+        >
+          {getStepLabelText('contact', lang)} · {t.nav.contactMe}
+        </span>
         <h1 className="font-serif-display text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
           {pickText(content.contact.heading)}
         </h1>
@@ -86,22 +100,22 @@ export function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Left Details Column */}
-        <div className="lg:col-span-5 rounded-[32px] pastel-peach p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[var(--shadow-card)]">
+        <div className="lg:col-span-5 rounded-[32px] pastel-indigo p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div className="space-y-5">
             <h2 className="font-serif-display text-2xl font-bold text-[#152238] dark:text-[#f6f3ed]">
               {t.contactPage.infoTitle}
             </h2>
-            <p className="text-sm leading-relaxed text-[#4a5568] dark:text-slate-300">
+            <p className="text-sm leading-relaxed text-[#4a5568] dark:text-slate-200">
               {pickText(content.contact.availability)}
             </p>
 
-            <div className="space-y-4 pt-2">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white/85 dark:bg-[#0b1424]/50 text-[#e7763e] dark:text-[#f3c26b] flex items-center justify-center shrink-0">
+            <div className="space-y-3.5 pt-2">
+              <div className="surface-recessed rounded-2xl p-3.5 bg-white/75 dark:bg-[#0b1424]/55 border border-[var(--border-hairline)] flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#cdd6f8] text-[#2e438a] dark:bg-indigo-400/20 dark:text-indigo-300 flex items-center justify-center shrink-0">
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-[#6e798c] dark:text-slate-400">
+                  <p className="text-xs font-bold uppercase tracking-wide text-[#6e798c] dark:text-slate-400">
                     {t.contactPage.universityLabel}
                   </p>
                   <p className="text-sm font-medium text-[#152238] dark:text-[#f6f3ed]">
@@ -111,12 +125,12 @@ export function ContactPage() {
               </div>
 
               {content.contact.showPhone !== false && content.contact.phone && (
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/85 dark:bg-[#0b1424]/50 text-[#e7763e] dark:text-[#f3c26b] flex items-center justify-center shrink-0">
+                <div className="surface-recessed rounded-2xl p-3.5 bg-white/75 dark:bg-[#0b1424]/55 border border-[var(--border-hairline)] flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#c2e8d4] text-[#196640] dark:bg-emerald-400/20 dark:text-emerald-300 flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#6e798c] dark:text-slate-400">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[#6e798c] dark:text-slate-400">
                       {t.contactPage.phoneLabel}
                     </p>
                     <a
@@ -130,12 +144,12 @@ export function ContactPage() {
               )}
 
               {content.contact.showEmail && content.contact.email && (
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/85 dark:bg-[#0b1424]/50 text-[#e7763e] dark:text-[#f3c26b] flex items-center justify-center shrink-0">
+                <div className="surface-recessed rounded-2xl p-3.5 bg-white/75 dark:bg-[#0b1424]/55 border border-[var(--border-hairline)] flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#fde4d4] text-[#b84c1b] dark:bg-[#f3986c]/20 dark:text-[#f7ba8e] flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#6e798c] dark:text-slate-400">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[#6e798c] dark:text-slate-400">
                       {t.contactPage.emailInfoLabel}
                     </p>
                     <a
@@ -149,12 +163,12 @@ export function ContactPage() {
               )}
 
               {content.contact.showLocation && pickText(content.contact.location) && (
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/85 dark:bg-[#0b1424]/50 text-[#e7763e] dark:text-[#f3c26b] flex items-center justify-center shrink-0">
+                <div className="surface-recessed rounded-2xl p-3.5 bg-white/75 dark:bg-[#0b1424]/55 border border-[var(--border-hairline)] flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#c7e3f9] text-[#1d5e96] dark:bg-sky-400/20 dark:text-sky-300 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-[#6e798c] dark:text-slate-400">
+                    <p className="text-xs font-bold uppercase tracking-wide text-[#6e798c] dark:text-slate-400">
                       {t.contactPage.locationLabel}
                     </p>
                     <p className="text-sm font-medium text-[#152238] dark:text-[#f6f3ed]">
@@ -168,7 +182,7 @@ export function ContactPage() {
 
           {visibleSocials.length > 0 && (
             <div className="pt-4 border-t border-[var(--border-hairline)]">
-              <p className="text-xs font-semibold text-[#6e798c] dark:text-slate-400 mb-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#6e798c] dark:text-slate-300 mb-3">
                 {t.contactPage.socialLabel}
               </p>
               <div className="flex flex-wrap gap-2.5">
@@ -180,7 +194,7 @@ export function ContactPage() {
                       href={social.url}
                       target={isHttp ? '_blank' : undefined}
                       rel={isHttp ? 'noopener noreferrer' : undefined}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-white/90 dark:bg-[#0b1424]/60 text-[#152238] dark:text-[#f6f3ed] border border-[var(--border-hairline)] hover:border-[#e7763e]"
+                      className="btn-depth btn-depth-slate inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold"
                     >
                       <SocialIcon platform={social.platform} className="w-3.5 h-3.5" />
                       <span>{pickText(social.label)}</span>
@@ -193,10 +207,10 @@ export function ContactPage() {
         </div>
 
         {/* Right Form Column */}
-        <div className="lg:col-span-7 rounded-[32px] bg-white dark:bg-[#121f36] border border-[var(--border-hairline)] shadow-[var(--shadow-card)] p-6 sm:p-8">
+        <div className="lg:col-span-7 card-depth-soft rounded-[32px] bg-white/95 dark:bg-[#121f36] p-6 sm:p-8">
           {sent ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-10 space-y-4">
-              <div className="w-14 h-14 rounded-full bg-[#e5f3eb] dark:bg-emerald-400/15 text-[#26734d] dark:text-emerald-300 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-full bg-[#d4efe0] dark:bg-emerald-400/20 text-[#196640] dark:text-emerald-300 flex items-center justify-center shadow-xs">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
               <h2 className="font-serif-display text-2xl font-bold text-[#152238] dark:text-[#f6f3ed]">
@@ -208,7 +222,7 @@ export function ContactPage() {
               <button
                 type="button"
                 onClick={() => setSent(false)}
-                className="px-6 py-2.5 rounded-full text-sm font-medium bg-[#152238] text-white dark:bg-[#f3c26b] dark:text-[#0b1424] cursor-pointer"
+                className="btn-depth btn-depth-emerald px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
               >
                 {t.contactPage.sendAnother}
               </button>
@@ -230,7 +244,7 @@ export function ContactPage() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.contactPage.namePlaceholder}
                     maxLength={100}
-                    className="w-full h-11 px-4 rounded-2xl bg-[#fbf7f2] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#e7763e]/50"
+                    className="surface-recessed w-full h-11 px-4 rounded-2xl bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
                   />
                 </div>
                 <div>
@@ -243,7 +257,7 @@ export function ContactPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t.contactPage.emailPlaceholder}
                     maxLength={160}
-                    className="w-full h-11 px-4 rounded-2xl bg-[#fbf7f2] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#e7763e]/50"
+                    className="surface-recessed w-full h-11 px-4 rounded-2xl bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
                   />
                 </div>
               </div>
@@ -258,7 +272,7 @@ export function ContactPage() {
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder={t.contactPage.subjectPlaceholder}
                   maxLength={160}
-                  className="w-full h-11 px-4 rounded-2xl bg-[#fbf7f2] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#e7763e]/50"
+                  className="surface-recessed w-full h-11 px-4 rounded-2xl bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50"
                 />
               </div>
 
@@ -272,7 +286,7 @@ export function ContactPage() {
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.contactPage.messagePlaceholder}
                   maxLength={3000}
-                  className="w-full p-4 rounded-2xl bg-[#fbf7f2] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#e7763e]/50 resize-y"
+                  className="surface-recessed w-full p-4 rounded-2xl bg-[#f7f1e8] dark:bg-[#162540] border border-[var(--border-hairline)] text-sm text-[#152238] dark:text-[#f6f3ed] focus:outline-none focus:ring-2 focus:ring-[#4b65b8]/50 resize-y"
                 />
               </div>
 
@@ -285,7 +299,7 @@ export function ContactPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full text-sm font-semibold bg-[#152238] text-white hover:bg-[#1f3152] dark:bg-[#f3c26b] dark:text-[#0b1424] dark:hover:bg-[#f7cf86] disabled:opacity-60 transition-colors cursor-pointer"
+                className="btn-depth btn-depth-indigo inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full text-sm font-semibold disabled:opacity-60 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>{submitting ? t.contactPage.sending : t.contactPage.sendButton}</span>
@@ -294,6 +308,10 @@ export function ContactPage() {
           )}
         </div>
       </div>
+      <PageChapterFooter
+        prev={{ route: 'gallery', label: t.nav.gallery }}
+        next={{ route: 'home', label: t.nav.home }}
+      />
     </main>
   );
 }

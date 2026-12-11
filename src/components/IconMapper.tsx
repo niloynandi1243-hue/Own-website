@@ -120,14 +120,14 @@ export function getToneClass(tone: PastelTone): string {
 export function getToneIconBg(tone: PastelTone): string {
   switch (tone) {
     case 'peach':
-      return 'bg-[#f7d8c6] text-[#c75b28] dark:bg-[#f3c26b]/15 dark:text-[#f3c26b]';
+      return 'bg-[#f7d8c6] text-[#c75b28] border border-[#e7763e]/25 shadow-xs dark:bg-[#f3c26b]/18 dark:text-[#f3c26b] dark:border-[#f3c26b]/25';
     case 'sky':
-      return 'bg-[#d0e6f7] text-[#286da8] dark:bg-sky-400/15 dark:text-sky-300';
+      return 'bg-[#cde5f7] text-[#1f629c] border border-[#3c8ed1]/25 shadow-xs dark:bg-sky-400/18 dark:text-sky-300 dark:border-sky-400/25';
     case 'mint':
-      return 'bg-[#cde9d9] text-[#26734d] dark:bg-emerald-400/15 dark:text-emerald-300';
+      return 'bg-[#c9e8d7] text-[#1d6b43] border border-[#2d8f61]/25 shadow-xs dark:bg-emerald-400/18 dark:text-emerald-300 dark:border-emerald-400/25';
     case 'blush':
-      return 'bg-[#f6d3de] text-[#b43f69] dark:bg-rose-400/15 dark:text-rose-300';
+      return 'bg-[#f6d0de] text-[#ab3460] border border-[#d85a86]/25 shadow-xs dark:bg-rose-400/18 dark:text-rose-300 dark:border-rose-400/25';
     default:
-      return 'bg-[#f7d8c6] text-[#c75b28] dark:bg-[#f3c26b]/15 dark:text-[#f3c26b]';
+      return 'bg-[#f7d8c6] text-[#c75b28] border border-[#e7763e]/25 shadow-xs dark:bg-[#f3c26b]/18 dark:text-[#f3c26b] dark:border-[#f3c26b]/25';
   }
 }

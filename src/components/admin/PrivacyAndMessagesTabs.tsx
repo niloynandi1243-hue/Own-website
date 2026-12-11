@@ -15,7 +15,12 @@ import {
 import { Check, Eye, EyeOff, Lock, MailOpen, MailWarning, Save, Trash2 } from 'lucide-react';
 import { useApp } from '../../contexts/AppContext';
 import { EMPTY_PRIVATE_PROFILE } from '../../data/defaultContent';
-import { db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import {
+  buildFirestoreErrorInfo,
+  db,
+  formatFirestoreErrorMessage,
+  OperationType,
+} from '../../lib/firebase';
 import type { ContactMessage, PrivateProfile, PublishedPersonal, SiteContent } from '../../types/portfolio';
 import { BiInput } from './AdminFormControls';
 
@@ -31,6 +36,7 @@ export function PrivacyTab({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -53,13 +59,18 @@ export function PrivacyTab({
       })
       .catch((err) => {
         setLoading(false);
-        handleFirestoreError(err, OperationType.GET, path);
+        console.error(
+          'Firestore Error: ',
+          JSON.stringify(buildFirestoreErrorInfo(err, OperationType.GET, path))
+        );
+        setErrorMsg(formatFirestoreErrorMessage(err, lang));
       });
-  }, [isAdmin]);
+  }, [isAdmin, lang]);
 
   const handleSavePrivacy = async () => {
     setSaving(true);
     setSavedNotice(false);
+    setErrorMsg('');
     const path = 'private_profile/details';
     try {
       await setDoc(doc(db, 'private_profile', 'details'), {
@@ -105,7 +116,11 @@ export function PrivacyTab({
 
       setSavedNotice(true);
     } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, path);
+      console.error(
+        'Firestore Error: ',
+        JSON.stringify(buildFirestoreErrorInfo(err, OperationType.WRITE, path))
+      );
+      setErrorMsg(formatFirestoreErrorMessage(err, lang));
     } finally {
       setSaving(false);
     }
@@ -248,6 +263,12 @@ export function PrivacyTab({
           </span>
         )}
       </div>
+
+      {errorMsg && (
+        <p className="text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-4 py-2.5 rounded-xl">
+          {errorMsg}
+        </p>
+      )}
     </div>
   );
 }
@@ -256,6 +277,7 @@ export function MessagesTab() {
   const { t, isAdmin, lang } = useApp();
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -267,32 +289,47 @@ export function MessagesTab() {
         const list = snap.docs.map((d) => ({ ...(d.data() as ContactMessage), id: d.id }));
         setMessages(list);
         setLoading(false);
+        setErrorMsg('');
       },
       (err) => {
         setLoading(false);
-        handleFirestoreError(err, OperationType.LIST, path);
+        console.error(
+          'Firestore Error: ',
+          JSON.stringify(buildFirestoreErrorInfo(err, OperationType.LIST, path))
+        );
+        setErrorMsg(formatFirestoreErrorMessage(err, lang));
       }
     );
     return unsubscribe;
-  }, [isAdmin]);
+  }, [isAdmin, lang]);
 
   const toggleStatus = async (msg: ContactMessage) => {
     const path = `contact_messages/${msg.id}`;
+    setErrorMsg('');
     try {
       await updateDoc(doc(db, 'contact_messages', msg.id), {
         status: msg.status === 'unread' ? 'read' : 'unread',
       });
     } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, path);
+      console.error(
+        'Firestore Error: ',
+        JSON.stringify(buildFirestoreErrorInfo(err, OperationType.UPDATE, path))
+      );
+      setErrorMsg(formatFirestoreErrorMessage(err, lang));
     }
   };
 
   const removeMessage = async (msg: ContactMessage) => {
     const path = `contact_messages/${msg.id}`;
+    setErrorMsg('');
     try {
       await deleteDoc(doc(db, 'contact_messages', msg.id));
     } catch (err) {
-      handleFirestoreError(err, OperationType.DELETE, path);
+      console.error(
+        'Firestore Error: ',
+        JSON.stringify(buildFirestoreErrorInfo(err, OperationType.DELETE, path))
+      );
+      setErrorMsg(formatFirestoreErrorMessage(err, lang));
     }
   };
 
@@ -313,6 +350,12 @@ export function MessagesTab() {
       <h2 className="font-serif-display text-2xl font-bold text-[#152238] dark:text-[#f6f3ed]">
         {t.admin.messagesSection.title}
       </h2>
+
+      {errorMsg && (
+        <p className="text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-4 py-2.5 rounded-xl">
+          {errorMsg}
+        </p>
+      )}
 
       {loading ? (
         <p className="text-sm text-[#6e798c] dark:text-slate-400">{t.auth.checkingAuth}</p>

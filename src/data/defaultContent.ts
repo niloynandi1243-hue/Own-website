@@ -9,42 +9,42 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   hero: {
     greeting: {
       en: "HELLO, I'M",
-      bn: 'হ্যালো, আমি',
+      bn: 'নমস্কার ও শুভেচ্ছা, আমি',
     },
     name: {
       en: 'Gupykanta Nandi Niloy',
       bn: 'গোপীকান্ত নন্দী নিলয়',
     },
     headlinePrefix: {
-      en: 'A DVM Student Who Cares About',
-      bn: 'একজন ডিভিএম শিক্ষার্থী, যিনি যত্নশীল',
+      en: 'A DVM Student Who Cares Deeply About',
+      bn: 'একজন ডিভিএম শিক্ষার্থী, যার পথচলা',
     },
     headlineAccent: {
-      en: 'Animal Health',
-      bn: 'প্রাণিস্বাস্থ্য ও কল্যাণে',
+      en: 'Animal Health & Learning',
+      bn: 'প্রাণিস্বাস্থ্য ও শিক্ষার কল্যাণে',
     },
     headlineSuffix: {
       en: '',
       bn: '',
     },
     bio: {
-      en: 'I am Gupykanta Nandi Niloy, a first-year DVM student at Gazipur Agricultural University. I love teaching and want to work for the health of animals. Believing in human awareness and a non-communal spirit, I aspire to be a good veterinarian and teacher.',
-      bn: 'আমি গোপীকান্ত নন্দী নিলয়। গাজীপুর কৃষি বিশ্ববিদ্যালয়ে DVM প্রথম বর্ষে পড়ছি। পড়াতে ভালোবাসি, আর প্রাণীদের সুস্থতা নিয়ে কাজ করতে চাই। মানবসচেতনতা ও অসাম্প্রদায়িক চেতনায় বিশ্বাস রেখে আমি একজন ভালো পশুচিকিৎসক ও শিক্ষক হতে চাই।',
+      en: 'Fondly called Niloy or Gupykanta, I grew up in Muktagacha, Mymensingh and am now a 1st-year undergraduate student of Doctor of Veterinary Medicine (DVM) at Gazipur Agricultural University (Session 2025-26). Alongside my studies, I bring 2 years of experience teaching younger students—guided by human awareness, a non-communal spirit, and the dream of becoming a compassionate veterinarian and teacher.',
+      bn: 'সবার কাছে ‘নিলয়’ বা ‘গোপীকান্ত’ নামেই পরিচিত। ময়মনসিংহের মুক্তাগাছায় বেড়ে ওঠা, আর বর্তমানে গাজীপুর কৃষি বিশ্ববিদ্যালয়ে ডক্টর অব ভেটেরিনারি মেডিসিন (DVM)-এর ১ম বর্ষের (সেশন ২০২৫-২৬) একজন শিক্ষার্থী। নিজের পড়াশোনার পাশাপাশি দুই বছর ধরে শিক্ষার্থীদের পড়ানোর অভিজ্ঞতা রয়েছে আমার। মানবসচেতনতা ও অসাম্প্রদায়িক চেতনাকে হৃদয়ে ধারণ করে ভবিষ্যতে একজন মানবিক পশুচিকিৎসক ও আদর্শ শিক্ষক হয়ে ওঠাই আমার স্বপ্ন।',
     },
     ctaPrimary: {
-      en: 'My Journey',
-      bn: 'আমার পথচলা',
+      en: 'About Me',
+      bn: 'আমার সম্পর্কে',
     },
     ctaSecondary: {
-      en: 'Contact',
-      bn: 'যোগাযোগ',
+      en: 'Contact me',
+      bn: 'যোগাযোগ করুন',
     },
     badgeExperienceTitle: {
       en: '2 Years',
       bn: '২ বছরের',
     },
     badgeExperienceSub: {
-      en: 'Teaching Experience',
+      en: 'Teaching Students',
       bn: 'শিক্ষার্থী পড়ানোর অভিজ্ঞতা',
     },
     badgeYearTitle: {
@@ -77,24 +77,24 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       bn: 'আমার সম্পর্কে',
     },
     heading: {
-      en: 'Student · Animal Health Improver',
-      bn: 'শিক্ষার্থী · প্রাণিস্বাস্থ্য উন্নয়নকর্মী',
+      en: 'A Heart for Healing, A Mind for Teaching',
+      bn: 'প্রাণীদের প্রতি মমতা আর শেখানোর ভালোবাসা',
     },
     bio: {
-      en: 'I am Gupykanta Nandi Niloy (Gupykanta), from Muktagacha, Mymensingh. Currently studying in the 1st year of Doctor of Veterinary Medicine (DVM) at Gazipur Agricultural University (Session 2025-26). Along with my studies, I have 2 years of experience teaching students and love creative experiments.',
-      bn: 'আমি গোপীকান্ত নন্দী নিলয় (ডাকনাম: গোপীকান্ত), মুক্তাগাছা, ময়মনসিংহ থেকে। বর্তমানে গাজীপুর কৃষি বিশ্ববিদ্যালয়ে ডক্টর অব ভেটেরিনারি মেডিসিন (DVM) প্রথম বর্ষে (সেশন ২০২৫-২৬) অধ্যয়ন করছি। পড়াশোনার পাশাপাশি ২ বছর শিক্ষার্থী পড়ানোর অভিজ্ঞতা রয়েছে এবং নতুন কিছু তৈরির চেষ্টা করতে ভালোবাসি।',
+      en: 'I am Gupykanta Nandi Niloy—most people know me simply as Niloy or Gupykanta. Born and raised in Muktagacha, Mymensingh, I completed my SSC in 2023 and HSC in 2025 with GPA 5.00 in both board exams. Today, I am pursuing my undergraduate degree in Doctor of Veterinary Medicine (DVM, 1st Year, Session 2025-26) at Gazipur Agricultural University in Salna, Gazipur. Alongside my studies, I have spent 2 meaningful years mentoring and teaching younger students, and I genuinely enjoy creative experiments that turn curiosity into understanding.',
+      bn: 'আমি গোপীকান্ত নন্দী নিলয়—পরিচিতজনদের কাছে নিলয় বা গোপীকান্ত নামেই প্রিয়। আমার শৈশব ও বেড়ে ওঠা ময়মনসিংহ জেলার মুক্তাগাছায়; সেখান থেকেই ২০২৩ সালে এসএসসি এবং ২০২৫ সালে এইচএসসি উভয় পরীক্ষায় জিপিএ ৫.০০ অর্জন করি। বর্তমানে আমি গাজীপুরের সালনায় অবস্থিত গাজীপুর কৃষি বিশ্ববিদ্যালয়ে ডক্টর অব ভেটেরিনারি মেডিসিন (DVM) বিষয়ের ১ম বর্ষে (সেশন ২০২৫-২৬) অধ্যয়ন করছি। নিজের পড়াশোনার পাশাপাশি গত ২ বছর ধরে শিক্ষার্থীদের পড়ানোর আনন্দময় অভিজ্ঞতা রয়েছে আমার, আর নতুন কিছু উদ্ভাবন বা সৃজনশীল পরীক্ষা-নিরীক্ষা করতে আমি ভীষণ ভালোবাসি।',
     },
     goalLabel: {
-      en: 'My Goal & Values',
-      bn: 'আমার লক্ষ্য ও মূল্যবোধ',
+      en: 'My Aspiration & Guiding Values',
+      bn: 'আমার লক্ষ্য ও জীবনের মূল্যবোধ',
     },
     goal: {
-      en: 'To be a teacher and a veterinarian — working to improve animal health while believing in human awareness and a non-communal spirit.',
-      bn: 'একজন শিক্ষক ও পশুচিকিৎসক হওয়া — মানবসচেতনতা ও অসাম্প্রদায়িক চেতনায় বিশ্বাস রেখে প্রাণিস্বাস্থ্য উন্নয়নে কাজ করা।',
+      en: 'As a current 1st-year veterinary student, I am preparing step by step to become both a caring veterinarian who works for animal health and a teacher who inspires clarity—always anchored in human awareness and a non-communal spirit.',
+      bn: 'একজন ১ম বর্ষের ভেটেরিনারি শিক্ষার্থী হিসেবে আমি নিজেকে তিলে তিলে গড়ে তুলছি—যেন ভবিষ্যতে একজন মানবিক পশুচিকিৎসক হয়ে অবলা প্রাণীদের সুস্থতায় কাজ করতে পারি এবং একজন শিক্ষক হিসেবে মানুষের মাঝে জ্ঞান ও মানবিকতার আলো ছড়িয়ে দিতে পারি। মানবসচেতনতা ও অসাম্প্রদায়িক চেতনাই আমার পথচলার মূল প্রেরণা।',
     },
     identity: {
-      en: 'Student · Animal Health Improver',
-      bn: 'শিক্ষার্থী · প্রাণিস্বাস্থ্য উন্নয়নকর্মী',
+      en: 'DVM 1st Year Student · Aspiring Veterinarian & Teacher',
+      bn: 'ডিভিএম ১ম বর্ষের শিক্ষার্থী · ভবিষ্যৎ পশুচিকিৎসক ও শিক্ষক',
     },
     values: {
       en: 'Human awareness · Non-communal spirit',
@@ -115,7 +115,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         id: 'fact-hsc',
         value: { en: 'GPA 5.00', bn: 'জিপিএ ৫.০০' },
-        label: { en: 'HSC 2025 · Mymensingh Board', bn: 'এইচএসসি ২০২৫ · ময়মনসিংহ বোর্ড' },
+        label: {
+          en: 'HSC 2025 · Shahid Smrity Govt College (Mymensingh Board)',
+          bn: 'এইচএসসি ২০২৫ · শহীদ স্মৃতি সরকারি কলেজ (ময়মনসিংহ বোর্ড)',
+        },
         icon: 'award',
         tone: 'mint',
         visible: true,
@@ -123,7 +126,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         id: 'fact-ssc',
         value: { en: 'GPA 5.00', bn: 'জিপিএ ৫.০০' },
-        label: { en: 'SSC 2023 · Mymensingh Board', bn: 'এসএসসি ২০২৩ · ময়মনসিংহ বোর্ড' },
+        label: {
+          en: 'SSC 2023 · Jhanka Bazar High School (Mymensingh Board)',
+          bn: 'এসএসসি ২০২৩ · ঝনকা বাজার উচ্চ বিদ্যালয় (ময়মনসিংহ বোর্ড)',
+        },
         icon: 'graduationCap',
         tone: 'blush',
         visible: true,
@@ -131,7 +137,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         id: 'fact-teaching',
         value: { en: '2 Years', bn: '২ বছর' },
-        label: { en: 'Teaching Students', bn: 'শিক্ষার্থী পড়ানোর অভিজ্ঞতা' },
+        label: {
+          en: 'Teaching & Mentoring Students Alongside Studies',
+          bn: 'পড়াশোনার পাশাপাশি শিক্ষার্থী পড়ানোর অভিজ্ঞতা',
+        },
         icon: 'bookOpen',
         tone: 'peach',
         visible: true,
@@ -144,8 +153,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       bn: 'আমি যা করি',
     },
     heading: {
-      en: 'Studies, Teaching & Values',
-      bn: 'পড়াশোনা, শিক্ষাদান ও মূল্যবোধ',
+      en: 'Studies, Teaching & Purpose',
+      bn: 'পড়াশোনা, শিক্ষাদান ও মানবিক মূল্যবোধ',
     },
     visible: true,
     items: [
@@ -156,8 +165,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           bn: 'ভেটেরিনারি মেডিসিন অধ্যয়ন',
         },
         description: {
-          en: 'Doctor of Veterinary Medicine (DVM) — ongoing 1st year student at Gazipur Agricultural University (Session 2025-26).',
-          bn: 'গাজীপুর কৃষি বিশ্ববিদ্যালয়ের ভেটেরিনারি মেডিসিন অ্যান্ড অ্যানিম্যাল সায়েন্স অনুষদে DVM (সেশন ২০২৫-২৬, ১ম বর্ষ) অধ্যয়ন।',
+          en: 'Currently a 1st-year student in the Doctor of Veterinary Medicine (DVM) program at Gazipur Agricultural University (Session 2025-26), learning the foundations of animal biology, care, and medical science.',
+          bn: 'গাজীপুর কৃষি বিশ্ববিদ্যালয়ের ভেটেরিনারি মেডিসিন অ্যান্ড অ্যানিম্যাল সায়েন্স অনুষদে DVM ১ম বর্ষে (সেশন ২০২৫-২৬) পড়াশোনা করছি—যেখানে প্রাণিজগতের বিজ্ঞান, চিকিৎসা ও পরিচর্যার মৌলিক জ্ঞান অর্জন করছি।',
         },
         icon: 'stethoscope',
         tone: 'peach',
@@ -170,8 +179,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           bn: 'শিক্ষার্থীদের পড়ানো',
         },
         description: {
-          en: '2 years of experience teaching students with patience and clarity, alongside creative experiments to make learning engaging.',
-          bn: '২ বছর শিক্ষার্থী পড়ানোর অভিজ্ঞতা এবং নতুন কিছু তৈরির চেষ্টার মাধ্যমে শিক্ষার্থীদের সহজভাবে বিজ্ঞান বোঝানো।',
+          en: 'Over the past 2 years alongside my own studies, I have taught and mentored younger students—combining patience, clear explanations, and creative experiments so difficult topics feel simple and exciting.',
+          bn: 'নিজের পড়াশোনার পাশাপাশি গত ২ বছর ধরে শিক্ষার্থীদের পড়াচ্ছি। ধৈর্য, সহজ ব্যাখ্যা আর নতুন কিছু উদ্ভাবনের আনন্দের মধ্য দিয়ে জটিল বিষয়গুলোকে প্রাণবন্ত করে তোলাই আমার প্রচেষ্টা।',
         },
         icon: 'bookOpen',
         tone: 'sky',
@@ -180,12 +189,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         id: 'do-animal',
         title: {
-          en: 'Animal Health',
-          bn: 'প্রাণিস্বাস্থ্য উন্নয়ন',
+          en: 'Working Toward Animal Health',
+          bn: 'প্রাণিস্বাস্থ্য ও কল্যাণ ভাবনা',
         },
         description: {
-          en: 'Working to improve animal health and aspiring to serve compassionately as a veterinarian.',
-          bn: 'প্রাণিস্বাস্থ্য উন্নয়নে কাজ করার চেষ্টা এবং একজন মানবিক পশুচিকিৎসক হিসেবে সেবা দেওয়ার লক্ষ্য।',
+          en: 'Animals feel pain and affection just as deeply as we do, yet cannot speak for themselves. My goal is to dedicate my veterinary education to improving animal health and compassionate care.',
+          bn: 'নীরব প্রাণীগুলো মানুষের মতোই অনুভব করে, শুধু মুখ ফুটে বলতে পারে না। তাই আমার ভেটেরিনারি শিক্ষাকে কাজে লাগিয়ে ভবিষ্যতে প্রাণিস্বাস্থ্য উন্নয়ন ও মানবিক সেবায় নিজেকে নিয়োজিত করতে চাই।',
         },
         icon: 'heartPulse',
         tone: 'mint',
@@ -194,12 +203,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         id: 'do-awareness',
         title: {
-          en: 'Human Awareness',
-          bn: 'মানবসচেতনতা ও চেতনা',
+          en: 'Human Awareness & Non-Communal Spirit',
+          bn: 'মানবসচেতনতা ও অসাম্প্রদায়িক চেতনা',
         },
         description: {
-          en: 'Believing in human awareness and a non-communal spirit for a kinder, more thoughtful society.',
-          bn: 'মানবসচেতনতা ও অসাম্প্রদায়িক চেতনায় বিশ্বাস রেখে একটি সহমর্মী সমাজ গড়ার প্রচেষ্টা।',
+          en: 'True education begins with empathy. Beyond classrooms, I stand for human awareness, mutual respect, and a non-communal spirit where kindness connects everyone.',
+          bn: 'প্রকৃত শিক্ষা মানুষকে সহমর্মী করে তোলে। শ্রেণিকক্ষের বাইরেও আমি মানবসচেতনতা, পারস্পরিক শ্রদ্ধা ও অসাম্প্রদায়িক চেতনায় বিশ্বাসী—যেখানে মানুষে মানুষে ভালোবাসাই সবচেয়ে বড় পরিচয়।',
         },
         icon: 'megaphone',
         tone: 'blush',
@@ -213,8 +222,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       bn: 'আমার পথচলা',
     },
     heading: {
-      en: 'Education Timeline',
-      bn: 'শিক্ষাজীবনের পথচলা',
+      en: 'From Muktagacha to GAU',
+      bn: 'মুক্তাগাছা থেকে গাজীপুর কৃষি বিশ্ববিদ্যালয়',
     },
     visible: true,
     items: [
@@ -225,20 +234,20 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           bn: 'গাজীপুর কৃষি বিশ্ববিদ্যালয় (GAU)',
         },
         subtitle: {
-          en: 'Faculty of Veterinary Medicine and Animal Science · DVM (ongoing)',
+          en: 'Faculty of Veterinary Medicine and Animal Science · DVM (Ongoing)',
           bn: 'ভেটেরিনারি মেডিসিন অ্যান্ড অ্যানিম্যাল সায়েন্স অনুষদ · DVM (চলমান)',
         },
         period: {
-          en: 'Session 2025-26 · 1st Year',
-          bn: 'সেশন ২০২৫-২৬ · ১ম বর্ষ',
+          en: 'Session 2025-26 · 1st Year Student',
+          bn: 'সেশন ২০২৫-২৬ · ১ম বর্ষের শিক্ষার্থী',
         },
         description: {
-          en: 'Established 1998 · Location: Salna, Gazipur · Official website: gau.edu.bd',
-          bn: 'স্থাপিত: ১৯৯৮ · অবস্থান: সালনা, গাজীপুর · ওয়েবসাইট: gau.edu.bd',
+          en: 'Where my dream of serving animal health takes shape. Established in 1998 at Salna, Gazipur (gau.edu.bd), GAU is my current academic home as a 1st-year DVM undergraduate student.',
+          bn: 'প্রাণিস্বাস্থ্য সেবার স্বপ্ন যেখানে বাস্তব রূপ পাচ্ছে। ১৯৯৮ সালে গাজীপুরের সালনায় প্রতিষ্ঠিত এই বিশ্ববিদ্যালয়ে (gau.edu.bd) আমি বর্তমানে DVM ১ম বর্ষে অধ্যয়ন করছি।',
         },
         tag: {
-          en: 'University',
-          bn: 'বিশ্ববিদ্যালয়',
+          en: 'Current University',
+          bn: 'বর্তমান বিশ্ববিদ্যালয়',
         },
         photoId: '',
         defaultPhotoUrl: '/assets/aistudio/images__4__67256f8d.jpeg',
@@ -263,12 +272,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           bn: 'পাসের সাল ২০২৫',
         },
         description: {
-          en: 'College established: 1967 · Muktagacha, Mymensingh.',
-          bn: 'কলেজ স্থাপিত: ১৯৬৭ · মুক্তাগাছা, ময়মনসিংহ।',
+          en: 'Founded in 1967 in my hometown Muktagacha, Mymensingh. Here I completed my Higher Secondary Certificate (HSC) under Mymensingh Board in 2025 with GPA 5.00 while continuing to teach younger learners.',
+          bn: 'আমার নিজের শহর ময়মনসিংহের মুক্তাগাছায় ১৯৬৭ সালে প্রতিষ্ঠিত ঐতিহ্যবাহী এই কলেজ থেকেই ২০২৫ সালে ময়মনসিংহ বোর্ডের অধীনে এইচএসসি পরীক্ষায় জিপিএ ৫.০০ অর্জন করি।',
         },
         tag: {
-          en: 'College',
-          bn: 'কলেজ',
+          en: 'College (HSC)',
+          bn: 'কলেজ (এইচএসসি)',
         },
         photoId: '',
         defaultPhotoUrl: '/assets/aistudio/1796812921062_6f2823d7.jpg',
@@ -292,12 +301,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           bn: 'পাসের সাল ২০২৩',
         },
         description: {
-          en: 'Completed Secondary School Certificate (SSC) under Mymensingh Board with GPA 5.00.',
-          bn: 'ময়মনসিংহ বোর্ডের অধীনে জিপিএ ৫.০০ অর্জন করে মাধ্যমিক (এসএসসি) সম্পন্ন।',
+          en: 'The cherished school where my curiosity, love for science, and joy in helping classmates learn first began—graduating with GPA 5.00 in SSC 2023 under Mymensingh Board.',
+          bn: 'যে স্কুলের আঙিনায় আমার কৌতূহল, বিজ্ঞানপ্রেম এবং সহপাঠীদের বোঝানোর আনন্দের শুরু—২০২৩ সালে ময়মনসিংহ বোর্ডের অধীনে এসএসসি পরীক্ষায় জিপিএ ৫.০০ নিয়ে এখান থেকেই মাধ্যমিক সম্পন্ন করি।',
         },
         tag: {
-          en: 'School',
-          bn: 'স্কুল',
+          en: 'School (SSC)',
+          bn: 'স্কুল (এসএসসি)',
         },
         photoId: '',
         defaultPhotoUrl: '/assets/aistudio/1796813079867_28e0883d.jpg',
@@ -314,8 +323,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       bn: 'জীবন ও শখ',
     },
     heading: {
-      en: 'Things I Enjoy',
-      bn: 'অবসর ও শখসমূহ',
+      en: 'Little Joys Outside the Classroom',
+      bn: 'পড়াশোনার বাইরের আনন্দময় মুহূর্ত',
     },
     visible: true,
     items: [
@@ -326,8 +335,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           bn: 'গান শোনা',
         },
         description: {
-          en: 'Relaxing with calm melodies and favorite songs during quiet study breaks.',
-          bn: 'পড়াশোনার বিরতিতে প্রিয় সুর ও গান শুনে মনকে সতেজ রাখা।',
+          en: 'After long lectures and study hours, gentle melodies refresh my thoughts and bring quiet peace.',
+          bn: 'দীর্ঘ ক্লাস ও পড়াশোনার ব্যস্ততার পর মনের ক্লান্তি দূর করতে প্রিয় গান আর সুর আমার সবচেয়ে বড় প্রশান্তি।',
         },
         icon: 'music',
         tone: 'peach',
@@ -341,8 +350,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           bn: 'গেম খেলা',
         },
         description: {
-          en: 'Enjoying strategic and recreational games in free time.',
-          bn: 'অবসর সময়ে বিনোদন ও কৌশলগত গেম খেলা।',
+          en: 'A fun way to unwind, sharpen focus, and enjoy friendly strategic challenges in my free time.',
+          bn: 'অবসর সময়ে মন সতেজ রাখতে এবং কৌশল ও মনোযোগ ঝালিয়ে নিতে গেম খেলতে ভালোবাসি।',
         },
         icon: 'gamepad',
         tone: 'sky',
@@ -353,11 +362,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         id: 'hobby-travel',
         title: {
           en: 'Travelling with Loved Ones',
-          bn: 'প্রিয় মানুষদের সাথে ঘুরতে যাওয়া',
+          bn: 'প্রিয় মানুষদের সাথে ভ্রমণ',
         },
         description: {
-          en: 'Travelling, especially with loved ones, to explore new places and share memories.',
-          bn: 'বিশেষ করে প্রিয় মানুষদের সাথে নতুন জায়গায় ঘুরতে যাওয়া ও সুন্দর সময় কাটানো।',
+          en: 'Every journey feels warmer when shared with family and loved ones—discovering open roads and simple memories.',
+          bn: 'নতুন পথ দেখা আর প্রকৃতির কাছাকাছি যাওয়া আরও সুন্দর হয়ে ওঠে যখন পাশে থাকেন প্রিয় মানুষেরা।',
         },
         icon: 'plane',
         tone: 'mint',
@@ -368,11 +377,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         id: 'hobby-dance',
         title: {
           en: 'Watching Dance',
-          bn: 'নৃত্য দেখা',
+          bn: 'নৃত্য উপভোগ করা',
         },
         description: {
-          en: 'Appreciating expressive dance performances and cultural artistry.',
-          bn: 'সাংস্কৃতিক অনুষ্ঠান ও ছন্দময় নৃত্য উপভোগ করা।',
+          en: 'I love watching expressive dance performances and admiring the grace, rhythm, and storytelling of cultural art.',
+          bn: 'শিল্প, ছন্দ ও অনুভূতির অপূর্ব মেলবন্ধন—তাই সাংস্কৃতিক অনুষ্ঠান ও সুন্দর নৃত্য দেখতে আমার ভীষণ ভালো লাগে।',
         },
         icon: 'sparkles',
         tone: 'blush',
@@ -388,11 +397,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
     heading: {
       en: 'Portraits & Memories',
-      bn: 'ছবি ও স্মৃতি',
+      bn: 'ছবি ও স্মৃতির অ্যালবাম',
     },
     subtitle: {
-      en: 'Selected personal portraits and moments.',
-      bn: 'নির্বাচিত ব্যক্তিগত ছবি ও মুহূর্তসমূহ।',
+      en: 'Selected personal portraits and moments from my student journey.',
+      bn: 'আমার শিক্ষার্থী জীবন ও ব্যক্তিগত মুহূর্তের কিছু নির্বাচিত ছবি।',
     },
     visible: true,
     items: [
@@ -458,12 +467,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       bn: 'চলুন যুক্ত হই',
     },
     heading: {
-      en: 'Let’s Connect',
-      bn: 'চলুন যুক্ত হই',
+      en: 'Let’s Connect & Share Kindness',
+      bn: 'চলুন যুক্ত হই ও কথা বলি',
     },
     subtitle: {
-      en: 'Reach out via call, WhatsApp, Telegram, social profiles, or send a direct message.',
-      bn: 'কল, হোয়াটসঅ্যাপ, টেলিগ্রাম, সোশ্যাল প্রোফাইল অথবা সরাসরি বার্তার মাধ্যমে যোগাযোগ করুন।',
+      en: 'Whether it is about studies, teaching, animal care, or simply saying hello—feel free to call, message on WhatsApp/Telegram, or write directly.',
+      bn: 'পড়াশোনা, শিক্ষাদান, প্রাণিস্বাস্থ্য বা সৌজন্যমূলক যেকোনো বিষয়ে কথা বলতে চাইলে কল, হোয়াটসঅ্যাপ, টেলিগ্রাম বা সরাসরি বার্তার মাধ্যমে যোগাযোগ করতে পারেন।',
     },
     buttonText: {
       en: 'Contact me',
@@ -477,22 +486,22 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       bn: 'যোগাযোগ করুন',
     },
     subtitle: {
-      en: 'Connect by phone, WhatsApp, Telegram, social media, or send a direct message below.',
-      bn: 'ফোন, হোয়াটসঅ্যাপ, টেলিগ্রাম, সোশ্যাল মিডিয়া অথবা নিচের ফর্মের মাধ্যমে বার্তা পাঠান।',
+      en: 'Always glad to connect regarding veterinary studies, teaching, or thoughtful conversations.',
+      bn: 'পড়াশোনা, শিক্ষাদান বা যেকোনো শুভ উদ্যোগে যুক্ত হতে নিচের মাধ্যমগুলোতে যোগাযোগ করুন।',
     },
     email: '',
     phone: '+8801316313221',
     university: {
-      en: 'Gazipur Agricultural University (GAU) · Salna, Gazipur',
-      bn: 'গাজীপুর কৃষি বিশ্ববিদ্যালয় (GAU) · সালনা, গাজীপুর',
+      en: 'Gazipur Agricultural University (GAU) · Salna, Gazipur (Current Campus)',
+      bn: 'গাজীপুর কৃষি বিশ্ববিদ্যালয় (GAU) · সালনা, গাজীপুর (বর্তমান ক্যাম্পাস)',
     },
     location: {
-      en: 'Muktagacha, Mymensingh',
-      bn: 'মুক্তাগাছা, ময়মনসিংহ',
+      en: 'Muktagacha, Mymensingh (Hometown)',
+      bn: 'মুক্তাগাছা, ময়মনসিংহ (স্থায়ী ঠিকানা)',
     },
     availability: {
-      en: 'DVM 1st Year Student · Teaching & Animal Health',
-      bn: 'ডিভিএম ১ম বর্ষ · শিক্ষাদান ও প্রাণিস্বাস্থ্য',
+      en: '1st-Year DVM Student (Session 2025-26) · 2 Years Teaching Experience · Muktagacha -> Gazipur',
+      bn: 'ডিভিএম ১ম বর্ষের শিক্ষার্থী (সেশন ২০২৫-২৬) · ২ বছর পড়ানোর অভিজ্ঞতা · মুক্তাগাছা → গাজীপুর',
     },
     showEmail: false,
     showPhone: true,

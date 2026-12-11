@@ -29,7 +29,9 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isVerifiedUser() && request.auth.token.email == 'niloynandi1243@gmail.com';
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'niloynandi1243@gmail.com';
     }
 
     function isBiText(obj, maxLen) {
