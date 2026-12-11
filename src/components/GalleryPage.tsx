@@ -1,16 +1,23 @@
 import { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Camera, X } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
 import { SmartPhoto } from './ArtworkFallbacks';
+import { BirdRevealText } from './BirdRevealText';
 import { PageBackHeader, PageChapterFooter } from './PageNavControls';
 import type { GalleryItem } from '../types/portfolio';
 
 export function GalleryPage() {
-  const { content, pickText, lang, t } = useApp();
+  const { content, pickText, lang, t, triggerBirdTour } = useApp();
   const stepTheme = STEP_THEMES.gallery;
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+
+  const handleOpenPhoto = (item: GalleryItem) => {
+    setLightboxItem(item);
+    triggerBirdTour();
+  };
 
   const visibleItems = useMemo(
     () => content.gallery.items.filter((item) => item.visible),
@@ -45,9 +52,11 @@ export function GalleryPage() {
         >
           {getStepLabelText('gallery', lang)} · {pickText(content.gallery.kicker)}
         </span>
-        <h1 className="font-serif-display text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
-          {pickText(content.gallery.heading)}
-        </h1>
+        <BirdRevealText as="h1" delay={0.14}>
+          <span className="font-serif-display block text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
+            {pickText(content.gallery.heading)}
+          </span>
+        </BirdRevealText>
         <p className="text-base text-[#4a5568] dark:text-slate-300">
           {pickText(content.gallery.subtitle)}
         </p>
@@ -92,12 +101,12 @@ export function GalleryPage() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-bird-perch="gallery-grid" data-bird-perch-primary="true" data-bird-perch-pos="card-top-right">
           {filteredItems.map((item) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => setLightboxItem(item)}
+              onClick={() => handleOpenPhoto(item)}
               className="group text-left rounded-[28px] p-3 pastel-amber transition-transform duration-200 hover:-translate-y-1.5 cursor-pointer"
             >
               <div className="card-depth p-1 rounded-[20px] bg-white/90 dark:bg-[#0b1424]/70">
@@ -131,48 +140,58 @@ export function GalleryPage() {
         </div>
       )}
 
-      {lightboxItem && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
-          onClick={() => setLightboxItem(null)}
-        >
-          <div
-            className="card-depth-soft max-w-3xl w-full rounded-[28px] overflow-hidden bg-white dark:bg-[#121f36]"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {lightboxItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+            onClick={() => setLightboxItem(null)}
           >
-            <div className="relative aspect-[16/10] bg-black/10">
-              <SmartPhoto
-                photoId={lightboxItem.photoId}
-                defaultPhotoUrl={lightboxItem.defaultPhotoUrl}
-                alt={pickText(lightboxItem.title)}
-                fallbackKind="gallery"
-                imgClassName="w-full h-full object-contain bg-[#0b1424]"
-              />
-              <button
-                type="button"
-                onClick={() => setLightboxItem(null)}
-                aria-label={t.galleryPage.closeLightbox}
-                className="btn-depth btn-depth-slate absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-6 space-y-1.5">
-              {pickText(lightboxItem.category) && (
-                <p className="text-xs font-bold text-[#b56b0e] dark:text-amber-300">
-                  {pickText(lightboxItem.category)}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="card-depth-soft max-w-3xl w-full rounded-[28px] overflow-hidden bg-white dark:bg-[#121f36]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="relative aspect-[16/10] bg-black/10">
+                <SmartPhoto
+                  photoId={lightboxItem.photoId}
+                  defaultPhotoUrl={lightboxItem.defaultPhotoUrl}
+                  alt={pickText(lightboxItem.title)}
+                  fallbackKind="gallery"
+                  imgClassName="w-full h-full object-contain bg-[#0b1424]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setLightboxItem(null)}
+                  aria-label={t.galleryPage.closeLightbox}
+                  className="btn-depth btn-depth-slate absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="p-6 space-y-1.5">
+                {pickText(lightboxItem.category) && (
+                  <p className="text-xs font-bold text-[#b56b0e] dark:text-amber-300">
+                    {pickText(lightboxItem.category)}
+                  </p>
+                )}
+                <h3 className="font-serif-display text-2xl font-bold text-[#152238] dark:text-[#f6f3ed]">
+                  {pickText(lightboxItem.title)}
+                </h3>
+                <p className="text-sm text-[#4a5568] dark:text-slate-300">
+                  {pickText(lightboxItem.caption)}
                 </p>
-              )}
-              <h3 className="font-serif-display text-2xl font-bold text-[#152238] dark:text-[#f6f3ed]">
-                {pickText(lightboxItem.title)}
-              </h3>
-              <p className="text-sm text-[#4a5568] dark:text-slate-300">
-                {pickText(lightboxItem.caption)}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <PageChapterFooter
         prev={{ route: 'hobbies', label: t.nav.hobbies }}
         next={{ route: 'contact', label: t.nav.contactMe }}

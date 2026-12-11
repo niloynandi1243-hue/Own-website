@@ -30,9 +30,18 @@ interface AppContextValue {
   theme: ThemeMode;
   toggleTheme: () => void;
   route: RouteView;
+  prevRoute: RouteView | null;
   navigate: (route: RouteView, sectionId?: string) => void;
   goBack: () => void;
   canGoBack: boolean;
+  birdEnabled: boolean;
+  toggleBird: () => void;
+  birdTourSeq: number;
+  triggerBirdTour: () => void;
+  showWelcomeGate: boolean;
+  dismissWelcomeGate: () => void;
+  replayWelcomeGate: () => void;
+  visitedChapters: RouteView[];
   authReady: boolean;
   authBusy: boolean;
   isEmbeddedIframe: boolean;
@@ -83,6 +92,16 @@ function getInitialTheme(): ThemeMode {
   return 'light';
 }
 
+function getInitialBirdEnabled(): boolean {
+  try {
+    const saved = localStorage.getItem('niloy_bird_enabled');
+    if (saved === 'false') return false;
+  } catch {
+    // ignore storage errors
+  }
+  return true;
+}
+
 function mergeSiteContent(raw: Partial<SiteContent>): SiteContent {
   return {
     ...DEFAULT_SITE_CONTENT,
@@ -123,11 +142,21 @@ function mergeSiteContent(raw: Partial<SiteContent>): SiteContent {
   };
 }
 
+const CORE_CHAPTERS: RouteView[] = ['about', 'what-i-do', 'journey', 'hobbies', 'gallery', 'contact'];
+
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const initialRoute = useMemo(() => parseHashRoute(), []);
   const [lang, setLangState] = useState<Language>(getInitialLanguage);
   const [theme, setThemeState] = useState<ThemeMode>(getInitialTheme);
-  const [route, setRoute] = useState<RouteView>(parseHashRoute);
-  const [historyStack, setHistoryStack] = useState<RouteView[]>([parseHashRoute()]);
+  const [route, setRoute] = useState<RouteView>(initialRoute);
+  const [prevRoute, setPrevRoute] = useState<RouteView | null>(null);
+  const [historyStack, setHistoryStack] = useState<RouteView[]>([initialRoute]);
+  const [birdEnabled, setBirdEnabled] = useState<boolean>(getInitialBirdEnabled);
+  const [birdTourSeq, setBirdTourSeq] = useState<number>(1);
+  const [showWelcomeGate, setShowWelcomeGate] = useState<boolean>(() => initialRoute !== 'admin');
+  const [visitedChapters, setVisitedChapters] = useState<RouteView[]>(() =>
+    CORE_CHAPTERS.includes(initialRoute) ? [initialRoute] : []
+  );
   const [authReady, setAuthReady] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -168,9 +197,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
+    try {
+      localStorage.setItem('niloy_bird_enabled', birdEnabled ? 'true' : 'false');
+    } catch {
+      // ignore
+    }
+  }, [birdEnabled]);
+
+  useEffect(() => {
+    if (CORE_CHAPTERS.includes(route)) {
+      setVisitedChapters((prev) => (prev.includes(route) ? prev : [...prev, route]));
+    }
+  }, [route]);
+
+  useEffect(() => {
     const handleHashChange = () => {
       const next = parseHashRoute();
-      setRoute(next);
+      setRoute((current) => {
+        if (current !== next) setPrevRoute(current);
+        return next;
+      });
+      setBirdTourSeq((s) => s + 1);
       setHistoryStack((prev) => {
         if (prev[prev.length - 1] === next) return prev;
         return [...prev.slice(-19), next];
@@ -255,27 +302,57 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
-  const navigate = useCallback((nextRoute: RouteView, sectionId?: string) => {
-    const targetHash = nextRoute === 'home' ? '#/' : `#/${nextRoute}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
-    }
-    setRoute(nextRoute);
-    setHistoryStack((prev) => {
-      if (prev[prev.length - 1] === nextRoute) return prev;
-      return [...prev.slice(-19), nextRoute];
+  const toggleBird = useCallback(() => {
+    setBirdEnabled((prev) => {
+      const next = !prev;
+      if (next) setBirdTourSeq((s) => s + 1);
+      return next;
     });
-    if (sectionId) {
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   }, []);
+
+  const triggerBirdTour = useCallback(() => {
+    setBirdTourSeq((s) => s + 1);
+  }, []);
+
+  const dismissWelcomeGate = useCallback(() => {
+    setShowWelcomeGate(false);
+    setPrevRoute(null);
+    setBirdTourSeq((s) => s + 1);
+  }, []);
+
+  const replayWelcomeGate = useCallback(() => {
+    setShowWelcomeGate(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const navigate = useCallback(
+    (nextRoute: RouteView, sectionId?: string) => {
+      const targetHash = nextRoute === 'home' ? '#/' : `#/${nextRoute}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+      setRoute((current) => {
+        if (current !== nextRoute) setPrevRoute(current);
+        return nextRoute;
+      });
+      setBirdTourSeq((s) => s + 1);
+      setHistoryStack((prev) => {
+        if (prev[prev.length - 1] === nextRoute) return prev;
+        return [...prev.slice(-19), nextRoute];
+      });
+      if (sectionId) {
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    []
+  );
 
   const goBack = useCallback(() => {
     if (historyStack.length > 1) {
@@ -286,7 +363,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (window.location.hash !== targetHash) {
         window.location.hash = targetHash;
       }
-      setRoute(targetRoute);
+      setRoute((current) => {
+        if (current !== targetRoute) setPrevRoute(current);
+        return targetRoute;
+      });
+      setBirdTourSeq((s) => s + 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       navigate('home');
@@ -367,9 +448,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       theme,
       toggleTheme,
       route,
+      prevRoute,
       navigate,
       goBack,
       canGoBack,
+      birdEnabled,
+      toggleBird,
+      birdTourSeq,
+      triggerBirdTour,
+      showWelcomeGate,
+      dismissWelcomeGate,
+      replayWelcomeGate,
+      visitedChapters,
       authReady,
       authBusy,
       isEmbeddedIframe,
@@ -394,9 +484,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       theme,
       toggleTheme,
       route,
+      prevRoute,
       navigate,
       goBack,
       canGoBack,
+      birdEnabled,
+      toggleBird,
+      birdTourSeq,
+      triggerBirdTour,
+      showWelcomeGate,
+      dismissWelcomeGate,
+      replayWelcomeGate,
+      visitedChapters,
       authReady,
       authBusy,
       isEmbeddedIframe,

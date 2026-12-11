@@ -3,6 +3,7 @@ import { ArrowRight, Camera } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
 import { SmartPhoto } from './ArtworkFallbacks';
+import { BirdRevealText } from './BirdRevealText';
 import { DynamicIcon, getToneClass, getToneIconBg } from './IconMapper';
 import { PageBackHeader, PageChapterFooter } from './PageNavControls';
 
@@ -25,15 +26,17 @@ export function HobbiesPage() {
         >
           {getStepLabelText('hobbies', lang)} · {pickText(content.hobbies.kicker)}
         </span>
-        <h1 className="font-serif-display text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
-          {pickText(content.hobbies.heading)}
-        </h1>
+        <BirdRevealText as="h1" delay={0.14}>
+          <span className="font-serif-display block text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
+            {pickText(content.hobbies.heading)}
+          </span>
+        </BirdRevealText>
         <p className="text-base leading-relaxed text-[#4a5568] dark:text-slate-300">
           {t.pages.hobbiesIntro}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" data-bird-perch="hobbies-cards" data-bird-perch-primary="true" data-bird-perch-pos="card-top-right">
         {visibleHobbies.map((hobby, idx) => (
           <motion.article
             key={hobby.id}

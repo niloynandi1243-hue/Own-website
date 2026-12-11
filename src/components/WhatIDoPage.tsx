@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useApp } from '../contexts/AppContext';
 import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
+import { BirdRevealText } from './BirdRevealText';
 import { DoodleSpark, HandwrittenNote } from './HandwrittenNote';
 import { DynamicIcon, getToneClass, getToneIconBg } from './IconMapper';
 import { PageBackHeader, PageChapterFooter } from './PageNavControls';
@@ -25,9 +26,11 @@ export function WhatIDoPage() {
           {getStepLabelText('what-i-do', lang)} · {pickText(content.whatIDo.kicker)}
         </span>
         <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full">
-          <h1 className="font-serif-display text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
-            {pickText(content.whatIDo.heading)}
-          </h1>
+          <BirdRevealText as="h1" delay={0.14}>
+            <span className="font-serif-display block text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
+              {pickText(content.whatIDo.heading)}
+            </span>
+          </BirdRevealText>
           <DoodleSpark className="shrink-0" />
         </div>
         <p className="text-base leading-relaxed text-[#4a5568] dark:text-slate-300">
@@ -35,7 +38,7 @@ export function WhatIDoPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" data-bird-perch="whatido-cards" data-bird-perch-primary="true" data-bird-perch-pos="card-top-right">
         {visibleWhatIDo.map((item, idx) => (
           <motion.article
             key={item.id}

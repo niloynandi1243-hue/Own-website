@@ -1,6 +1,10 @@
-import { ExternalLink, LogIn, LogOut, ShieldCheck } from 'lucide-react';
+import { ExternalLink, Feather, LogIn, LogOut, ShieldCheck, Sparkles } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
+import type { RouteView } from '../types/portfolio';
+import { getBirdPalette } from './BirdSvg';
 import { SocialIcon } from './IconMapper';
+
+const DISCOVERY_CHAPTERS: RouteView[] = ['about', 'what-i-do', 'journey', 'hobbies', 'gallery', 'contact'];
 
 export function Footer() {
   const {
@@ -17,6 +21,9 @@ export function Footer() {
     signInWithGoogleRedirect,
     signOutUser,
     lang,
+    theme,
+    visitedChapters,
+    replayWelcomeGate,
   } = useApp();
   const visibleSocials = content.socials.filter((s) => s.visible);
 
@@ -109,6 +116,58 @@ export function Footer() {
               );
             })}
           </div>
+        </div>
+
+        {/* 6-Chapter Colored Feather Discovery & Replay Welcome Show */}
+        <div className="surface-recessed rounded-2xl bg-[#fbf7f2] dark:bg-[#121f36] border border-[var(--border-hairline)] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs font-semibold text-[#4a5568] dark:text-slate-300">
+              {visitedChapters.length === DISCOVERY_CHAPTERS.length
+                ? t.bird.allChaptersDone
+                : `${t.bird.chaptersExplored}: ${visitedChapters.length}/6`}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {DISCOVERY_CHAPTERS.map((chap) => {
+                const visited = visitedChapters.includes(chap);
+                const pal = getBirdPalette(chap, theme);
+                const labelMap: Record<string, string> = {
+                  about: t.nav.about,
+                  'what-i-do': t.nav.whatIDo,
+                  journey: t.nav.journey,
+                  hobbies: t.nav.hobbies,
+                  gallery: t.nav.gallery,
+                  contact: t.nav.contactMe,
+                };
+                return (
+                  <button
+                    key={chap}
+                    type="button"
+                    onClick={() => navigate(chap)}
+                    title={labelMap[chap]}
+                    aria-label={labelMap[chap]}
+                    className="w-7 h-7 rounded-full flex items-center justify-center border transition-all cursor-pointer hover:scale-110"
+                    style={{
+                      backgroundColor: visited ? pal.spark : 'transparent',
+                      borderColor: visited ? pal.spark : 'var(--border-hairline)',
+                      color: visited ? '#ffffff' : 'var(--text-muted)',
+                      opacity: visited ? 1 : 0.5,
+                    }}
+                  >
+                    <Feather className="w-3.5 h-3.5" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={replayWelcomeGate}
+            className="btn-depth btn-soft-amber inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold self-start sm:self-auto cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{t.bird.replayWelcome}</span>
+          </button>
         </div>
 
         {/* Bottom Copyright & Optional Visitor Sign-In */}

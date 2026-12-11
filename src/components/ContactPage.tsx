@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { CheckCircle2, GraduationCap, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Check, CheckCircle2, Copy, GraduationCap, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
+import { BirdRevealText } from './BirdRevealText';
 import { SocialIcon } from './IconMapper';
 import { PageBackHeader, PageChapterFooter } from './PageNavControls';
 
@@ -17,8 +18,21 @@ export function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [sent, setSent] = useState(false);
+  const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(null);
 
   const visibleSocials = content.socials.filter((s) => s.visible);
+
+  const handleCopy = async (field: 'phone' | 'email', text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedField(field);
+      window.setTimeout(() => {
+        setCopiedField((prev) => (prev === field ? null : prev));
+      }, 2200);
+    } catch {
+      // Clipboard API unavailable in restricted context
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -90,15 +104,17 @@ export function ContactPage() {
         >
           {getStepLabelText('contact', lang)} · {t.nav.contactMe}
         </span>
-        <h1 className="font-serif-display text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
-          {pickText(content.contact.heading)}
-        </h1>
+        <BirdRevealText as="h1" delay={0.14}>
+          <span className="font-serif-display block text-3xl sm:text-5xl font-bold text-[#152238] dark:text-[#f6f3ed] text-balance">
+            {pickText(content.contact.heading)}
+          </span>
+        </BirdRevealText>
         <p className="text-base text-[#4a5568] dark:text-slate-300">
           {pickText(content.contact.subtitle)}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch" data-bird-perch="contact-cards" data-bird-perch-primary="true" data-bird-perch-pos="card-top-right">
         {/* Left Details Column */}
         <div className="lg:col-span-5 rounded-[32px] pastel-indigo p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div className="space-y-5">
@@ -125,40 +141,82 @@ export function ContactPage() {
               </div>
 
               {content.contact.showPhone !== false && content.contact.phone && (
-                <div className="surface-recessed rounded-2xl p-3.5 bg-white/75 dark:bg-[#0b1424]/55 border border-[var(--border-hairline)] flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#c2e8d4] text-[#196640] dark:bg-emerald-400/20 dark:text-emerald-300 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5" />
+                <div className="surface-recessed rounded-2xl p-3.5 bg-white/75 dark:bg-[#0b1424]/55 border border-[var(--border-hairline)] flex items-center justify-between gap-3">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#c2e8d4] text-[#196640] dark:bg-emerald-400/20 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                      <Phone className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-wide text-[#6e798c] dark:text-slate-400">
+                        {t.contactPage.phoneLabel}
+                      </p>
+                      <a
+                        href={`tel:${content.contact.phone}`}
+                        className="text-sm font-medium text-[#152238] dark:text-[#f6f3ed] hover:underline tabular-nums break-all"
+                      >
+                        {content.contact.phone}
+                      </a>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wide text-[#6e798c] dark:text-slate-400">
-                      {t.contactPage.phoneLabel}
-                    </p>
-                    <a
-                      href={`tel:${content.contact.phone}`}
-                      className="text-sm font-medium text-[#152238] dark:text-[#f6f3ed] hover:underline tabular-nums"
-                    >
-                      {content.contact.phone}
-                    </a>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('phone', content.contact.phone ?? '')}
+                    className={`btn-depth shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
+                      copiedField === 'phone' ? 'btn-soft-emerald' : 'btn-depth-slate'
+                    }`}
+                  >
+                    {copiedField === 'phone' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>{t.contactPage.copiedStatus}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>{t.contactPage.copyAction}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               )}
 
               {content.contact.showEmail && content.contact.email && (
-                <div className="surface-recessed rounded-2xl p-3.5 bg-white/75 dark:bg-[#0b1424]/55 border border-[var(--border-hairline)] flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#fde4d4] text-[#b84c1b] dark:bg-[#f3986c]/20 dark:text-[#f7ba8e] flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5" />
+                <div className="surface-recessed rounded-2xl p-3.5 bg-white/75 dark:bg-[#0b1424]/55 border border-[var(--border-hairline)] flex items-center justify-between gap-3">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#fde4d4] text-[#b84c1b] dark:bg-[#f3986c]/20 dark:text-[#f7ba8e] flex items-center justify-center shrink-0">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-wide text-[#6e798c] dark:text-slate-400">
+                        {t.contactPage.emailInfoLabel}
+                      </p>
+                      <a
+                        href={`mailto:${content.contact.email}`}
+                        className="text-sm font-medium text-[#152238] dark:text-[#f6f3ed] hover:underline break-all"
+                      >
+                        {content.contact.email}
+                      </a>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wide text-[#6e798c] dark:text-slate-400">
-                      {t.contactPage.emailInfoLabel}
-                    </p>
-                    <a
-                      href={`mailto:${content.contact.email}`}
-                      className="text-sm font-medium text-[#152238] dark:text-[#f6f3ed] hover:underline break-all"
-                    >
-                      {content.contact.email}
-                    </a>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('email', content.contact.email ?? '')}
+                    className={`btn-depth shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
+                      copiedField === 'email' ? 'btn-soft-emerald' : 'btn-depth-slate'
+                    }`}
+                  >
+                    {copiedField === 'email' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>{t.contactPage.copiedStatus}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>{t.contactPage.copyAction}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               )}
 

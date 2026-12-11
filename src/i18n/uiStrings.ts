@@ -45,6 +45,8 @@ export interface UiStrings {
     hobbiesIntro: string;
     hobbiesAlbumPrompt: string;
     viewGalleryBtn: string;
+    highlightsKicker: string;
+    philosophyKicker: string;
   };
   theme: {
     toDark: string;
@@ -52,6 +54,16 @@ export interface UiStrings {
   };
   langToggle: {
     switchLabel: string;
+  };
+  bird: {
+    hideBird: string;
+    showBird: string;
+    enterSite: string;
+    skipIntro: string;
+    welcomeSubtitle: string;
+    replayWelcome: string;
+    chaptersExplored: string;
+    allChaptersDone: string;
   };
   auth: {
     signInGoogle: string;
@@ -103,6 +115,8 @@ export interface UiStrings {
     locationLabel: string;
     socialLabel: string;
     visitWebsite: string;
+    copyAction: string;
+    copiedStatus: string;
   };
   modal: {
     close: string;
@@ -306,6 +320,8 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
         'Outside textbooks and classrooms, these simple joys keep my mind calm, curious, and connected with the people I care about.',
       hobbiesAlbumPrompt: 'Want to see a few moments captured in photos?',
       viewGalleryBtn: 'Visit Photo Gallery',
+      highlightsKicker: 'AT A GLANCE',
+      philosophyKicker: 'GUIDING PHILOSOPHY',
     },
     theme: {
       toDark: 'Switch to dark mode',
@@ -313,6 +329,16 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
     },
     langToggle: {
       switchLabel: 'বাংলা',
+    },
+    bird: {
+      hideBird: 'Hide companion bird',
+      showBird: 'Show companion bird',
+      enterSite: 'Enter',
+      skipIntro: 'Skip',
+      welcomeSubtitle: 'Gupykanta Nandi Niloy · Welcome to My World',
+      replayWelcome: 'Welcome Show',
+      chaptersExplored: 'Chapters explored',
+      allChaptersDone: 'All 6 chapters explored!',
     },
     auth: {
       signInGoogle: 'Sign in with Google',
@@ -364,6 +390,8 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       locationLabel: 'Location',
       socialLabel: 'Social Profiles',
       visitWebsite: 'Visit official website',
+      copyAction: 'Copy',
+      copiedStatus: 'Copied!',
     },
     modal: {
       close: 'Close',
@@ -565,6 +593,8 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
         'পাঠ্যবইয়ের ব্যস্ততার বাইরে এই ছোট ছোট আনন্দগুলো আমাকে সতেজ রাখে এবং প্রিয় মানুষদের সাথে সুন্দর সময় উপহার দেয়।',
       hobbiesAlbumPrompt: 'আমার কিছু মুহূর্ত ছবিতে দেখতে চান?',
       viewGalleryBtn: 'গ্যালারি দেখুন',
+      highlightsKicker: 'এক নজরে',
+      philosophyKicker: 'জীবনের দর্শন ও মূলমন্ত্র',
     },
     theme: {
       toDark: 'ডার্ক মোড চালু করুন',
@@ -572,6 +602,16 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
     },
     langToggle: {
       switchLabel: 'English',
+    },
+    bird: {
+      hideBird: 'পাখিটি লুকান',
+      showBird: 'পাখিটি চালু করুন',
+      enterSite: 'প্রবেশ করুন (Enter)',
+      skipIntro: 'এড়িয়ে যান',
+      welcomeSubtitle: 'গোপীকান্ত নন্দী নিলয় · আমার ভুবনে স্বাগতম',
+      replayWelcome: 'ওয়েলকাম শো',
+      chaptersExplored: 'দেখা অধ্যায়',
+      allChaptersDone: 'সবগুলো অধ্যায় দেখা হয়েছে!',
     },
     auth: {
       signInGoogle: 'Google দিয়ে সাইন ইন করুন',
@@ -623,6 +663,8 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       locationLabel: 'অবস্থান',
       socialLabel: 'সোশ্যাল মিডিয়া',
       visitWebsite: 'অফিশিয়াল ওয়েবসাইট দেখুন',
+      copyAction: 'কপি',
+      copiedStatus: 'কপি হয়েছে!',
     },
     modal: {
       close: 'বন্ধ করুন',

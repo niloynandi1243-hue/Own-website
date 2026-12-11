@@ -3,6 +3,7 @@ import { BookOpen, GraduationCap, Heart, MapPin, Sparkles, UserCheck, Users } fr
 import { useApp } from '../contexts/AppContext';
 import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
 import { SmartPhoto } from './ArtworkFallbacks';
+import { BirdRevealText } from './BirdRevealText';
 import { HandwrittenNote } from './HandwrittenNote';
 import { DynamicIcon, getToneClass, getToneIconBg } from './IconMapper';
 import { PageBackHeader, PageChapterFooter } from './PageNavControls';
@@ -95,7 +96,12 @@ export function AboutPage() {
         <section className="card-depth-soft rounded-[32px] sm:rounded-[38px] bg-white/95 dark:bg-[#121f36] p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-4 space-y-4">
-              <div className="card-depth p-2 rounded-[32px] bg-[#fbf7f2] dark:bg-[#162540] max-w-[300px] mx-auto lg:max-w-none">
+              <div
+                data-bird-perch="about-portrait"
+                data-bird-perch-primary="true"
+                data-bird-perch-pos="frame-top-right"
+                className="card-depth p-2 rounded-[32px] bg-[#fbf7f2] dark:bg-[#162540] max-w-[300px] mx-auto lg:max-w-none"
+              >
                 <div className="relative aspect-[4/4.6] rounded-[24px] overflow-hidden bg-[#f5efe6] dark:bg-[#0b1424] shadow-inner">
                   <SmartPhoto
                     photoId={content.about.photoId || content.hero.photoId}
@@ -126,9 +132,11 @@ export function AboutPage() {
                 </span>
               </div>
 
-              <h1 className="font-serif-display text-3xl sm:text-4xl font-bold leading-snug text-[#152238] dark:text-[#f6f3ed] text-balance">
-                {pickText(content.about.heading)}
-              </h1>
+              <BirdRevealText as="h1" delay={0.14}>
+                <span className="font-serif-display block text-3xl sm:text-4xl font-bold leading-snug text-[#152238] dark:text-[#f6f3ed] text-balance">
+                  {pickText(content.about.heading)}
+                </span>
+              </BirdRevealText>
 
               <p className="text-base leading-relaxed text-[#4a5568] dark:text-slate-300">
                 {pickText(content.about.bio)}
@@ -147,7 +155,7 @@ export function AboutPage() {
         </section>
 
         {/* Clear Overview Box — Zero Confusion with recessed tactile detail wells */}
-        <section className="card-depth rounded-[32px] bg-white/90 dark:bg-[#121f36]/95 p-6 sm:p-9 space-y-6">
+        <section className="card-depth rounded-[32px] bg-white/90 dark:bg-[#121f36]/95 p-6 sm:p-9 space-y-6" data-bird-perch="about-overview">
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#d4efe0] text-[#196640] border border-[#2d8f61]/30 dark:bg-emerald-400/20 dark:text-emerald-300 dark:border-emerald-400/30">
               <Sparkles className="w-3.5 h-3.5" />

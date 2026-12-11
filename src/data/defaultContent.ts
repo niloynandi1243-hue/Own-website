@@ -459,6 +459,42 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         defaultPhotoUrl: '/assets/aistudio/IMG_20260310_162057_de6325a5.png',
         visible: true,
       },
+      {
+        id: 'gal-gau-campus',
+        title: {
+          en: 'GAU Green Campus',
+          bn: 'সবুজ GAU ক্যাম্পাস',
+        },
+        caption: {
+          en: 'Gazipur Agricultural University · Salna, Gazipur',
+          bn: 'গাজীপুর কৃষি বিশ্ববিদ্যালয় · সালনা, গাজীপুর',
+        },
+        category: {
+          en: 'Campus',
+          bn: 'ক্যাম্পাস',
+        },
+        photoId: '',
+        defaultPhotoUrl: '/assets/aistudio/images__4__67256f8d.jpeg',
+        visible: true,
+      },
+      {
+        id: 'gal-school-yard',
+        title: {
+          en: 'Jhanka Bazar High School',
+          bn: 'ঝনকা বাজার উচ্চ বিদ্যালয়',
+        },
+        caption: {
+          en: 'School courtyard in Muktagacha, Mymensingh',
+          bn: 'ময়মনসিংহের মুক্তাগাছায় স্কুল প্রাঙ্গণ',
+        },
+        category: {
+          en: 'Campus',
+          bn: 'ক্যাম্পাস',
+        },
+        photoId: '',
+        defaultPhotoUrl: '/assets/aistudio/1796813079867_28e0883d.jpg',
+        visible: true,
+      },
     ],
   },
   connect: {

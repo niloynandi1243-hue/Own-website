@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, Moon, Send, ShieldCheck, Sun, X } from 'lucide-react';
+import { Bird, Menu, Moon, Send, ShieldCheck, Sun, X } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import { STEP_THEMES } from '../lib/stepTheme';
 import type { RouteView } from '../types/portfolio';
@@ -16,6 +16,8 @@ export function Navbar() {
     isAdmin,
     content,
     pickText,
+    birdEnabled,
+    toggleBird,
   } = useApp();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -92,6 +94,21 @@ export function Navbar() {
             className="btn-depth btn-depth-slate h-9 px-3.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
           >
             {lang === 'en' ? 'বাংলা' : 'EN'}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleBird}
+            data-bird-toggle="true"
+            aria-label={birdEnabled ? t.bird.hideBird : t.bird.showBird}
+            title={birdEnabled ? t.bird.hideBird : t.bird.showBird}
+            className={`btn-depth w-9 h-9 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+              birdEnabled
+                ? 'btn-soft-terracotta'
+                : 'btn-depth-slate opacity-65 text-[#6e798c] dark:text-slate-400'
+            }`}
+          >
+            <Bird className="w-4 h-4" />
           </button>
 
           <button
