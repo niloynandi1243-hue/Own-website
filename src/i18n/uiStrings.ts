@@ -65,6 +65,12 @@ export interface UiStrings {
     chaptersExplored: string;
     allChaptersDone: string;
   };
+  cv: {
+    downloadLabel: string;
+    downloadingLabel: string;
+    downloadedLabel: string;
+    subtitleHint: string;
+  };
   auth: {
     signInGoogle: string;
     signOut: string;
@@ -340,6 +346,12 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       chaptersExplored: 'Chapters explored',
       allChaptersDone: 'All 6 chapters explored!',
     },
+    cv: {
+      downloadLabel: 'Download CV (PDF)',
+      downloadingLabel: 'Preparing PDF...',
+      downloadedLabel: 'CV Downloaded!',
+      subtitleHint: 'Editorial A4 Curriculum Vitae',
+    },
     auth: {
       signInGoogle: 'Sign in with Google',
       signOut: 'Sign out',
@@ -612,6 +624,12 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
       replayWelcome: 'ওয়েলকাম শো',
       chaptersExplored: 'দেখা অধ্যায়',
       allChaptersDone: 'সবগুলো অধ্যায় দেখা হয়েছে!',
+    },
+    cv: {
+      downloadLabel: 'সিভি ডাউনলোড (PDF)',
+      downloadingLabel: 'সিভি তৈরি হচ্ছে...',
+      downloadedLabel: 'সিভি ডাউনলোড সম্পন্ন!',
+      subtitleHint: 'প্রফেশনাল A4 কারিকুলাম ভিটা',
     },
     auth: {
       signInGoogle: 'Google দিয়ে সাইন ইন করুন',

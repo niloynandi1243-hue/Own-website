@@ -15,6 +15,7 @@ import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
 import type { RouteView } from '../types/portfolio';
 import { SmartPhoto } from './ArtworkFallbacks';
 import { BirdRevealText } from './BirdRevealText';
+import { DownloadCvButton } from './DownloadCvButton';
 import { DoodleSpark, DoodleUnderline, HandwrittenNote } from './HandwrittenNote';
 import { SocialIcon, getToneClass } from './IconMapper';
 
@@ -117,7 +118,7 @@ export function HomePage() {
                 {pickText(content.hero.bio)}
               </p>
 
-              {/* Action Buttons — Clear Hierarchy: 1 Primary CTA + 2 Tinted Step-Colored Secondary Pills */}
+              {/* Action Buttons — Clear Hierarchy: Primary CTA + Professional PDF CV Download + Calm Secondary Navigation */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
@@ -127,6 +128,8 @@ export function HomePage() {
                   <span>{pickText(content.hero.ctaPrimary)}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
+
+                <DownloadCvButton variant="executive" />
 
                 <button
                   type="button"

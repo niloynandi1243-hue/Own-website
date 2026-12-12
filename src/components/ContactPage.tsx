@@ -5,6 +5,7 @@ import { useApp } from '../contexts/AppContext';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
 import { BirdRevealText } from './BirdRevealText';
+import { DownloadCvButton } from './DownloadCvButton';
 import { SocialIcon } from './IconMapper';
 import { PageBackHeader, PageChapterFooter } from './PageNavControls';
 
@@ -232,6 +233,10 @@ export function ContactPage() {
                 </div>
               )}
             </div>
+          </div>
+
+          <div className="pt-2">
+            <DownloadCvButton variant="full" />
           </div>
 
           {visibleSocials.length > 0 && (

@@ -4,6 +4,7 @@ import { useApp } from '../contexts/AppContext';
 import { getStepLabelText, STEP_THEMES } from '../lib/stepTheme';
 import { SmartPhoto } from './ArtworkFallbacks';
 import { BirdRevealText } from './BirdRevealText';
+import { DownloadCvButton } from './DownloadCvButton';
 import { HandwrittenNote } from './HandwrittenNote';
 import { DynamicIcon, getToneClass, getToneIconBg } from './IconMapper';
 import { PageBackHeader, PageChapterFooter } from './PageNavControls';
@@ -145,6 +146,10 @@ export function AboutPage() {
                 <p className="text-[15px] leading-relaxed text-[#152238] dark:text-slate-100">
                   {pickText(content.about.goal)}
                 </p>
+              </div>
+
+              <div className="pt-1 flex flex-wrap items-center gap-3">
+                <DownloadCvButton variant="executive" />
               </div>
             </div>
           </div>
